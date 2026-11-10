@@ -1,0 +1,39 @@
+{
+  "name": "will-maker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "npm run build:app && wrangler pages dev dist --port 8788",
+    "sync:instructions": "node scripts/sync-agent-instructions.mjs",
+    "build:app": "npm run sync:instructions && tsc -b && vite build",
+    "build:site": "npm run build:app && node scripts/assemble-site.mjs",
+    "build": "npm run build:site",
+    "deploy": "npm run build:site && wrangler pages deploy --project-name will-maker",
+    "lint": "oxlint",
+    "test": "node scripts/check-added-disclaimers.mjs --self-test && node docs/audit-repro.mjs && node docs/state-pack-checks.mjs && node docs/prenup-review-checks.mjs && node docs/drafting-features-repro.mjs && node docs/storage-features-repro.mjs && node docs/review-features-repro.mjs && node docs/export-features-repro.mjs && node docs/lab-repro.mjs && node docs/precedents-repro.mjs && node docs/dc-jurisdiction-repro.mjs",
+    "preview": "vite preview",
+    "import:holographic": "node scripts/import-holographic.mjs",
+    "import:batch": "node scripts/import-batch.mjs",
+    "check:disclaimers": "node scripts/check-added-disclaimers.mjs --base origin/main"
+  },
+  "dependencies": {
+    "diff": "^9.0.0",
+    "docx": "^9.13.0",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.4.299",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "oxlint": "^1.81.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0",
+    "wrangler": "^4.130.0"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "B-AC6-no-approval-label",
+  "ac": "B-AC6",
+  "cases": [
+    {
+      "docType": "prenup",
+      "state": "CA",
+      "text": "PREMARITAL AGREEMENT between Partner A and Partner B. Each party has made a full disclosure of assets, debts and income in Schedules A and B. Each party waives spousal support. Each party had seven calendar days to review the final agreement.",
+      "expectLabel": "California"
+    },
+    {
+      "docType": "will",
+      "state": "VA",
+      "text": "LAST WILL AND TESTAMENT OF PAT DOE. I revoke all prior wills and codicils. I appoint Alex Doe as Executor. I give the rest, residue and remainder of my estate to my spouse. Signed by the testator in the presence of two witnesses, who attest below. Witness: ______ Witness: ______",
+      "syntheticDraftPack": true,
+      "expectLabel": "Virginia"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Cloudflare Pages — Will Maker
+#
+# Deploy:
+#   npm run build
+#   npm run deploy
+#
+# Local API (Workers AI):
+#   npm run dev:api    # wrangler pages dev on :8788
+#   npm run dev        # vite on :5173, proxies /api → 8788
+#
+# Privacy: assist requests relay brief text to Workers AI in flight; not stored.
+
+name = "will-maker"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-05-01"
+
+[ai]
+binding = "AI"

@@ -1,0 +1,61 @@
+{
+  "mustInclude": [
+    "Jordan Avery Lee",
+    "Morgan Quinn Lee",
+    "Casey Lee",
+    "Riley Lee",
+    "I am married to Morgan Quinn Lee",
+    "Arlington",
+    "Virginia",
+    "Va. Code § 64.2-403",
+    "64.2-452",
+    "Alex Rivera",
+    "sound and disposing mind",
+    "my children (Casey Lee, Riley Lee), in equal shares",
+    "typewritten on ______ pages",
+    "signed or initialed each preceding page",
+    "COUNTY/CITY OF ____________________",
+    "(SEAL)",
+    "SIGNED ________________________________________",
+    "(OFFICIAL CAPACITY OF OFFICER)",
+    "My commission expires: ____________________",
+    "does NOT lose their gift",
+    "witnesses, this __________ day of _______________, A.D., __________."
+  ],
+  "mustNotInclude": [
+    "as my Executor shall determine",
+    "If any person who would take nothing",
+    "MUST BE COMPLETED",
+    "SUSPENDED",
+    "partner beneficiary",
+    "This is a complete estate plan",
+    "purging / interest hygiene",
+    "CITY/COUNTY OF",
+    "&amp;nbsp;",
+    "&nbsp;|&nbsp;",
+    "DRAFT STATE PACK",
+    "witnesses, this ______ day of ____________________, ____________.",
+    "____________________, 20____",
+    "Notary Public / Officer | Official capacity:"
+  ],
+  "mustNotMatch": [
+    "[Aa]ttorney[-]reviewed",
+    "still[ ]unverified",
+    "NOT ATTORNEY[-]APPROVED",
+    "Not legal[ ]advice",
+    "FOR ATTORNEY[ ]REVIEW"
+  ],
+  "validation": {
+    "maxIssues": 2,
+    "forbiddenIssueIds": [
+      "trust-underspecified",
+      "nominal-recipient",
+      "residue-total",
+      "property-path-none"
+    ],
+    "expectedIssueIds": [
+      "future-minor-beneficiaries",
+      "ultimate-fallback"
+    ]
+  }
+}

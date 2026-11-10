@@ -1,0 +1,8 @@
+{
+  "id": "A-AC7-ca-pack-label",
+  "ac": "A-AC7",
+  "state": "CA",
+  "expectLabel": "California",
+  "otherState": "TX",
+  "expectOther": "Not supported yet"
+}

@@ -1,0 +1,1528 @@
+[
+ {
+  "id": "us-me",
+  "code": "ME",
+  "name": "Maine",
+  "execution": {
+   "cite": {
+    "cite": "18-C M.R.S. §2-502",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-502.html"
+   },
+   "attestationRequiredByStatute": true,
+   "notaryRequired": false,
+   "notaryCites": [
+    {
+     "cite": "18-C M.R.S. §2-502",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-502.html"
+    }
+   ]
+  },
+  "witnesses": {
+   "count": 2,
+   "countCite": {
+    "cite": "18-C M.R.S. §2-502",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-502.html"
+   },
+   "qualifications": "Any individual generally competent to be a witness (§2-504(1)). Testator 18+ or emancipated minor, of sound mind (§2-501).",
+   "interestedWitnessRule": "No penalty: interested witness does not invalidate the will (§2-504(2)).",
+   "interestedWitnessCites": [
+    {
+     "cite": "18-C M.R.S. §2-504",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-504.html"
+    }
+   ],
+   "notes": []
+  },
+  "attestation": {
+   "oathRequired": false,
+   "oathWording": null,
+   "cites": [
+    {
+     "cite": "18-C M.R.S. §2-502",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-502.html"
+    }
+   ],
+   "notes": [
+    "No oath required."
+   ]
+  },
+  "selfProvingAffidavit": {
+   "type": "one-step",
+   "formLabel": null,
+   "statutoryText": null,
+   "officerRequired": true,
+   "cites": [
+    {
+     "cite": "18-C M.R.S. §2-503",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-503.html"
+    }
+   ],
+   "notes": [
+    "One-step §2-503(1) and two-step §2-503(2). Text in batch-05.md."
+   ]
+  },
+  "electronicWills": {
+   "status": "not-recognized",
+   "note": "No e-will provision found (absence-based).",
+   "cites": []
+  },
+  "remoteWitnessing": {
+   "status": "not-allowed",
+   "note": "No current remote provision found; the temporary PL 2021 c.337 regime expired 2023-01-01 (snippet).",
+   "cites": [],
+   "acknowledgmentForm": null
+  },
+  "communityProperty": {
+   "regime": "separate",
+   "note": "Not a community-property state.",
+   "cites": []
+  },
+  "statutoryWillForm": {
+   "exists": true,
+   "cite": {
+    "cite": "18-C M.R.S. §2-517",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-517.html"
+   }
+  },
+  "routeToLawyer": {
+   "always": false,
+   "reasons": [
+    "Elective share (18-C §2-201 ff.; not read)",
+    "Maine Statutory Will form exists (18-C §2-517)"
+   ],
+   "matterTriggers": [
+    "multi-state-real-estate",
+    "property-abroad"
+   ]
+  },
+  "sources": [
+   {
+    "cite": "18-C M.R.S. §2-502",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-502.html"
+   },
+   {
+    "cite": "18-C M.R.S. §2-501",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-501.html"
+   },
+   {
+    "cite": "18-C M.R.S. §2-503",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-503.html"
+   },
+   {
+    "cite": "18-C M.R.S. §2-504",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-504.html"
+   },
+   {
+    "cite": "18-C M.R.S. §2-505",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-505.html"
+   },
+   {
+    "cite": "18-C M.R.S. §2-517",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.maine.gov/statutes/18-C/title18-Csec2-517.html"
+   }
+  ],
+  "todos": [
+   "E-will/remote absence-based; PL 2021 c.337 expiry and 4 M.R.S. §1915 from snippets.",
+   "Elective share not read."
+  ],
+  "verified": "draft",
+  "lastReviewed": null,
+  "reviewedBy": null
+ },
+ {
+  "id": "us-mt",
+  "code": "MT",
+  "name": "Montana",
+  "execution": {
+   "cite": {
+    "cite": "MCA 72-2-522",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://leg.mt.gov/bills/mca/title_0720/chapter_0020/part_0050/section_0220/0720-0020-0050-0220.html"
+   },
+   "attestationRequiredByStatute": true,
+   "notaryRequired": false,
+   "notaryCites": [
+    {
+     "cite": "MCA 72-2-522",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://leg.mt.gov/bills/mca/title_0720/chapter_0020/part_0050/section_0220/0720-0020-0050-0220.html"
+    }
+   ]
+  },
+  "witnesses": {
+   "count": 2,
+   "countCite": {
+    "cite": "MCA 72-2-522",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://leg.mt.gov/bills/mca/title_0720/chapter_0020/part_0050/section_0220/0720-0020-0050-0220.html"
+   },
+   "qualifications": "Any individual generally competent to be a witness (72-2-525(1)). Testator 18+ and of sound mind (72-2-521).",
+   "interestedWitnessRule": "No penalty: interested witness does not invalidate the will (72-2-525(2)).",
+   "interestedWitnessCites": [
+    {
+     "cite": "MCA 72-2-525",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://leg.mt.gov/bills/mca/title_0720/chapter_0020/part_0050/section_0250/0720-0020-0050-0250.html"
+    }
+   ],
+   "notes": []
+  },
+  "attestation": {
+   "oathRequired": false,
+   "oathWording": null,
+   "cites": [
+    {
+     "cite": "MCA 72-2-522",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://leg.mt.gov/bills/mca/title_0720/chapter_0020/part_0050/section_0220/0720-0020-0050-0220.html"
+    }
+   ],
+   "notes": [
+    "No oath required."
+   ]
+  },
+  "selfProvingAffidavit": {
+   "type": "one-step",
+   "formLabel": null,
+   "statutoryText": null,
+   "officerRequired": true,
+   "cites": [
+    {
+     "cite": "MCA 72-2-524",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://leg.mt.gov/bills/mca/title_0720/chapter_0020/part_0050/section_0240/0720-0020-0050-0240.html"
+    }
+   ],
+   "notes": [
+    "One-step 72-2-524(1) and two-step 72-2-524(2). Text in batch-05.md."
+   ]
+  },
+  "electronicWills": {
+   "status": "not-recognized",
+   "note": "No e-will provision found (absence-based); In re Beck (2024) rejected a video will (secondary).",
+   "cites": []
+  },
+  "remoteWitnessing": {
+   "status": "not-allowed",
+   "note": "No remote provision found (absence-based).",
+   "cites": [],
+   "acknowledgmentForm": null
+  },
+  "communityProperty": {
+   "regime": "separate",
+   "note": "Not a community-property state.",
+   "cites": []
+  },
+  "statutoryWillForm": {
+   "exists": false,
+   "cite": null
+  },
+  "routeToLawyer": {
+   "always": false,
+   "reasons": [
+    "Harmless error: MCA 72-2-523 treats a non-compliant writing as executed on clear and convincing evidence of intent (same issue as Va. Code § 64.2-404)",
+    "Elective share (MCA 72-2-221 ff.; not read)"
+   ],
+   "matterTriggers": [
+    "multi-state-real-estate",
+    "property-abroad"
+   ]
+  },
+  "sources": [
+   {
+    "cite": "MCA 72-2-522",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://leg.mt.gov/bills/mca/title_0720/chapter_0020/part_0050/section_0220/0720-0020-0050-0220.html"
+   },
+   {
+    "cite": "MCA 72-2-521",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://leg.mt.gov/bills/mca/title_0720/chapter_0020/part_0050/section_0210/0720-0020-0050-0210.html"
+   },
+   {
+    "cite": "MCA 72-2-523",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://leg.mt.gov/bills/mca/title_0720/chapter_0020/part_0050/section_0230/0720-0020-0050-0230.html"
+   },
+   {
+    "cite": "MCA 72-2-524",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://leg.mt.gov/bills/mca/title_0720/chapter_0020/part_0050/section_0240/0720-0020-0050-0240.html"
+   },
+   {
+    "cite": "MCA 72-2-525",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://leg.mt.gov/bills/mca/title_0720/chapter_0020/part_0050/section_0250/0720-0020-0050-0250.html"
+   }
+  ],
+  "todos": [
+   "E-will/remote absence-based; In re Beck seen only via secondary host.",
+   "Elective share not read."
+  ],
+  "verified": "draft",
+  "lastReviewed": null,
+  "reviewedBy": null
+ },
+ {
+  "id": "us-ri",
+  "code": "RI",
+  "name": "Rhode Island",
+  "execution": {
+   "cite": {
+    "cite": "R.I. Gen. Laws §33-5-5",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-5/33-5-5.htm"
+   },
+   "attestationRequiredByStatute": true,
+   "notaryRequired": false,
+   "notaryCites": [
+    {
+     "cite": "R.I. Gen. Laws §33-5-5",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-5/33-5-5.htm"
+    }
+   ]
+  },
+  "witnesses": {
+   "count": 2,
+   "countCite": {
+    "cite": "R.I. Gen. Laws §33-5-5",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-5/33-5-5.htm"
+   },
+   "qualifications": "No age/competency rule stated (§33-5-5). Testator sane and 18+ (§33-5-2).",
+   "interestedWitnessRule": "Gift to an attesting witness is void as to that witness; witness remains competent (§33-6-1).",
+   "interestedWitnessCites": [
+    {
+     "cite": "R.I. Gen. Laws §33-6-1",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-6/33-6-1.htm"
+    }
+   ],
+   "notes": [
+    "Military/mariner exception: §33-5-6 (personal estate only)."
+   ]
+  },
+  "attestation": {
+   "oathRequired": false,
+   "oathWording": null,
+   "cites": [
+    {
+     "cite": "R.I. Gen. Laws §33-5-5",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-5/33-5-5.htm"
+    }
+   ],
+   "notes": [
+    "No attestation form or publication required (§33-5-5)."
+   ]
+  },
+  "selfProvingAffidavit": {
+   "type": "witness-affidavit",
+   "formLabel": null,
+   "statutoryText": null,
+   "officerRequired": true,
+   "cites": [
+    {
+     "cite": "R.I. Gen. Laws §33-7-26",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-7/33-7-26.htm"
+    }
+   ],
+   "notes": [
+    "Subscribing-witness affidavit before an oath officer, any time after execution; sufficient only absent objection (§33-7-26). Statutory form text in batch-05.md (jurat names a notary public)."
+   ]
+  },
+  "electronicWills": {
+   "status": "not-recognized",
+   "note": "No e-will provision found (absence-based).",
+   "cites": []
+  },
+  "remoteWitnessing": {
+   "status": "not-allowed",
+   "note": "Witnesses present at the same time (§33-5-5); no remote provision found.",
+   "cites": [],
+   "acknowledgmentForm": null
+  },
+  "communityProperty": {
+   "regime": "separate",
+   "note": "Not a community-property state.",
+   "cites": []
+  },
+  "statutoryWillForm": {
+   "exists": false,
+   "cite": null
+  },
+  "routeToLawyer": {
+   "always": false,
+   "reasons": [
+    "Interested-witness gift voiding with no saver (R.I. Gen. Laws §33-6-1)",
+    "Military and mariner wills of personal estate (R.I. Gen. Laws §33-5-6)",
+    "Spousal life estate in real estate (R.I. Gen. Laws §33-25-2; not read)"
+   ],
+   "matterTriggers": [
+    "multi-state-real-estate",
+    "property-abroad"
+   ]
+  },
+  "sources": [
+   {
+    "cite": "R.I. Gen. Laws §33-5-5",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-5/33-5-5.htm"
+   },
+   {
+    "cite": "R.I. Gen. Laws §33-5-2",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-5/33-5-2.htm"
+   },
+   {
+    "cite": "R.I. Gen. Laws §33-5-6",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-5/33-5-6.htm"
+   },
+   {
+    "cite": "R.I. Gen. Laws §33-5-7",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-5/33-5-7.htm"
+   },
+   {
+    "cite": "R.I. Gen. Laws §33-6-1",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-6/33-6-1.htm"
+   },
+   {
+    "cite": "R.I. Gen. Laws §33-7-26",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-7/33-7-26.htm"
+   }
+  ],
+  "todos": [
+   "Military privilege §33-5-6: what form 'as he or she might heretofore have done' permits (unwitnessed holographic? nuncupative?) not confirmed from case law; FindLaw (secondary) says both.",
+   "E-will/remote absence-based.",
+   "§33-25-2 not read."
+  ],
+  "verified": "draft",
+  "lastReviewed": null,
+  "reviewedBy": null
+ },
+ {
+  "id": "us-de",
+  "code": "DE",
+  "name": "Delaware",
+  "execution": {
+   "cite": {
+    "cite": "12 Del. C. §202",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://delcode.delaware.gov/title12/c002/sc01/index.html"
+   },
+   "attestationRequiredByStatute": true,
+   "notaryRequired": false,
+   "notaryCites": [
+    {
+     "cite": "12 Del. C. §202",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://delcode.delaware.gov/title12/c002/sc01/index.html"
+    }
+   ]
+  },
+  "witnesses": {
+   "count": 2,
+   "countCite": {
+    "cite": "12 Del. C. §202",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://delcode.delaware.gov/title12/c002/sc01/index.html"
+   },
+   "qualifications": "Any person generally competent to be a witness (§203(a)). Testator 18+ of sound and disposing mind and memory (§201).",
+   "interestedWitnessRule": "No penalty: will not invalid because signed by an interested person (§203(b)).",
+   "interestedWitnessCites": [
+    {
+     "cite": "12 Del. C. §203",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://delcode.delaware.gov/title12/c002/sc01/index.html"
+    }
+   ],
+   "notes": []
+  },
+  "attestation": {
+   "oathRequired": false,
+   "oathWording": null,
+   "cites": [
+    {
+     "cite": "12 Del. C. §202",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://delcode.delaware.gov/title12/c002/sc01/index.html"
+    }
+   ],
+   "notes": [
+    "No oath required."
+   ]
+  },
+  "selfProvingAffidavit": {
+   "type": "two-step",
+   "formLabel": null,
+   "statutoryText": null,
+   "officerRequired": true,
+   "cites": [
+    {
+     "cite": "12 Del. C. §1305",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://delcode.delaware.gov/title12/c013/index.html"
+    },
+    {
+     "cite": "12 Del. C. §1306(b)",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://delcode.delaware.gov/title12/c013/index.html"
+    }
+   ],
+   "notes": [
+    "Single officer-certificate form usable at execution or any later date (§1305). Text in batch-05.md."
+   ]
+  },
+  "electronicWills": {
+   "status": "not-recognized",
+   "note": "No e-will provision found; §3550 trust e-execution excludes wills (secondary).",
+   "cites": []
+  },
+  "remoteWitnessing": {
+   "status": "not-allowed",
+   "note": "Attestation in testator's presence (§202); no remote provision found.",
+   "cites": [],
+   "acknowledgmentForm": null
+  },
+  "communityProperty": {
+   "regime": "separate",
+   "note": "Not a community-property state; no CP-trust statute found (absence-based).",
+   "cites": []
+  },
+  "statutoryWillForm": {
+   "exists": false,
+   "cite": null
+  },
+  "routeToLawyer": {
+   "always": false,
+   "reasons": [
+    "Elective share (12 Del. C. ch. 9; not read)",
+    "Non-complying will is void (12 Del. C. §202(b))"
+   ],
+   "matterTriggers": [
+    "multi-state-real-estate",
+    "property-abroad"
+   ]
+  },
+  "sources": [
+   {
+    "cite": "12 Del. C. §202",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://delcode.delaware.gov/title12/c002/sc01/index.html"
+   },
+   {
+    "cite": "12 Del. C. §201",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://delcode.delaware.gov/title12/c002/sc01/index.html"
+   },
+   {
+    "cite": "12 Del. C. §203",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://delcode.delaware.gov/title12/c002/sc01/index.html"
+   },
+   {
+    "cite": "12 Del. C. §1305",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://delcode.delaware.gov/title12/c013/index.html"
+   },
+   {
+    "cite": "12 Del. C. §1306",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://delcode.delaware.gov/title12/c013/index.html"
+   }
+  ],
+  "todos": [
+   "§3550 (trust e-execution excludes wills) seen only in secondary sources.",
+   "E-will/remote/CP absence-based.",
+   "Elective share ch. 9 not read."
+  ],
+  "verified": "draft",
+  "lastReviewed": null,
+  "reviewedBy": null
+ },
+ {
+  "id": "us-sd",
+  "code": "SD",
+  "name": "South Dakota",
+  "execution": {
+   "cite": {
+    "cite": "SDCL 29A-2-502",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://sdlegislature.gov/api/Statutes/29A-2-502.html"
+   },
+   "attestationRequiredByStatute": true,
+   "notaryRequired": false,
+   "notaryCites": [
+    {
+     "cite": "SDCL 29A-2-502",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://sdlegislature.gov/api/Statutes/29A-2-502.html"
+    }
+   ]
+  },
+  "witnesses": {
+   "count": 2,
+   "countCite": {
+    "cite": "SDCL 29A-2-502",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://sdlegislature.gov/api/Statutes/29A-2-502.html"
+   },
+   "qualifications": "Any individual generally competent to be a witness (29A-2-505(a)). Testator 18+ and of sound mind (29A-2-501).",
+   "interestedWitnessRule": "No penalty: interested witness does not invalidate the will (29A-2-505(b)).",
+   "interestedWitnessCites": [
+    {
+     "cite": "SDCL 29A-2-505",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://sdlegislature.gov/api/Statutes/29A-2-505.html"
+    }
+   ],
+   "notes": []
+  },
+  "attestation": {
+   "oathRequired": false,
+   "oathWording": null,
+   "cites": [
+    {
+     "cite": "SDCL 29A-2-502",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://sdlegislature.gov/api/Statutes/29A-2-502.html"
+    }
+   ],
+   "notes": [
+    "No oath required. Witnessing must be in the testator's conscious presence."
+   ]
+  },
+  "selfProvingAffidavit": {
+   "type": "one-step",
+   "formLabel": null,
+   "statutoryText": null,
+   "officerRequired": true,
+   "cites": [
+    {
+     "cite": "SDCL 29A-2-504",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://sdlegislature.gov/api/Statutes/29A-2-504.html"
+    }
+   ],
+   "notes": [
+    "One-step 29A-2-504(a) and two-step 29A-2-504(b). Text in batch-05.md."
+   ]
+  },
+  "electronicWills": {
+   "status": "not-recognized",
+   "note": "No e-will provision found (absence-based).",
+   "cites": []
+  },
+  "remoteWitnessing": {
+   "status": "not-allowed",
+   "note": "Conscious-presence witnessing (29A-2-502(b)(3)); no remote provision found.",
+   "cites": [],
+   "acknowledgmentForm": null
+  },
+  "communityProperty": {
+   "regime": "elective-community",
+   "note": "Opt-in South Dakota special spousal trust: property declared community property; 50/50 default (SDCL 55-17-1 and 55-17-3).",
+   "cites": [
+    {
+     "cite": "SDCL 55-17-1",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://sdlegislature.gov/api/Statutes/55-17-1.html"
+    },
+    {
+     "cite": "SDCL 55-17-3",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://sdlegislature.gov/api/Statutes/55-17-3.html"
+    }
+   ]
+  },
+  "statutoryWillForm": {
+   "exists": false,
+   "cite": null
+  },
+  "routeToLawyer": {
+   "always": false,
+   "reasons": [
+    "Harmless error: SDCL 29A-2-503 treats a non-compliant writing as executed on clear and convincing evidence of intent (same issue as Va. Code § 64.2-404)",
+    "Opt-in community property via special spousal trust (SDCL ch. 55-17)",
+    "Elective share (SDCL 29A-2-202; not read)"
+   ],
+   "matterTriggers": [
+    "multi-state-real-estate",
+    "property-abroad"
+   ]
+  },
+  "sources": [
+   {
+    "cite": "SDCL 29A-2-502",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://sdlegislature.gov/api/Statutes/29A-2-502.html"
+   },
+   {
+    "cite": "SDCL 29A-2-501",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://sdlegislature.gov/api/Statutes/29A-2-501.html"
+   },
+   {
+    "cite": "SDCL 29A-2-503",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://sdlegislature.gov/api/Statutes/29A-2-503.html"
+   },
+   {
+    "cite": "SDCL 29A-2-504",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://sdlegislature.gov/api/Statutes/29A-2-504.html"
+   },
+   {
+    "cite": "SDCL 29A-2-505",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://sdlegislature.gov/api/Statutes/29A-2-505.html"
+   },
+   {
+    "cite": "SDCL 55-17-1",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://sdlegislature.gov/api/Statutes/55-17-1.html"
+   },
+   {
+    "cite": "SDCL 55-17-3",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://sdlegislature.gov/api/Statutes/55-17-3.html"
+   }
+  ],
+  "todos": [
+   "E-will/remote absence-based.",
+   "Elective share 29A-2-202 not read."
+  ],
+  "verified": "draft",
+  "lastReviewed": null,
+  "reviewedBy": null
+ },
+ {
+  "id": "us-nd",
+  "code": "ND",
+  "name": "North Dakota",
+  "execution": {
+   "cite": {
+    "cite": "N.D.C.C. §30.1-08-02",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://ndlegis.gov/cencode/t30-1c08.pdf"
+   },
+   "attestationRequiredByStatute": true,
+   "notaryRequired": false,
+   "notaryCites": [
+    {
+     "cite": "N.D.C.C. §30.1-08-02",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://ndlegis.gov/cencode/t30-1c08.pdf"
+    }
+   ]
+  },
+  "witnesses": {
+   "count": 2,
+   "countCite": {
+    "cite": "N.D.C.C. §30.1-08-02",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://ndlegis.gov/cencode/t30-1c08.pdf"
+   },
+   "qualifications": "Any person generally competent to be a witness (§30.1-08-05(1)). Testator adult of sound mind (§30.1-08-01).",
+   "interestedWitnessRule": "No penalty: will not invalid because signed by an interested witness (§30.1-08-05(2)).",
+   "interestedWitnessCites": [
+    {
+     "cite": "N.D.C.C. §30.1-08-05",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://ndlegis.gov/cencode/t30-1c08.pdf"
+    }
+   ],
+   "notes": [
+    "Notarial acknowledgment by the testator may replace the two witnesses (N.D.C.C. §30.1-08-02(1)(c)(2)); statute-checked."
+   ]
+  },
+  "attestation": {
+   "oathRequired": false,
+   "oathWording": null,
+   "cites": [
+    {
+     "cite": "N.D.C.C. §30.1-08-02",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://ndlegis.gov/cencode/t30-1c08.pdf"
+    }
+   ],
+   "notes": [
+    "No oath required."
+   ]
+  },
+  "selfProvingAffidavit": {
+   "type": "one-step",
+   "formLabel": null,
+   "statutoryText": null,
+   "officerRequired": true,
+   "cites": [
+    {
+     "cite": "N.D.C.C. §30.1-08-04",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://ndlegis.gov/cencode/t30-1c08.pdf"
+    },
+    {
+     "cite": "N.D.C.C. §30.1-37-06",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://ndlegis.gov/cencode/t30-1c37.pdf"
+    }
+   ],
+   "notes": [
+    "One-step §30.1-08-04(1) and two-step §30.1-08-04(2), for witnessed wills; e-will one-step §30.1-37-06. Text in batch-05.md."
+   ]
+  },
+  "electronicWills": {
+   "status": "recognized",
+   "note": "UEWA, N.D.C.C. ch. 30.1-37; two witnesses or notarial acknowledgment (§30.1-37-04).",
+   "cites": [
+    {
+     "cite": "N.D.C.C. ch. 30.1-37",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://ndlegis.gov/cencode/t30-1c37.pdf"
+    },
+    {
+     "cite": "N.D.C.C. §30.1-37-04",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://ndlegis.gov/cencode/t30-1c37.pdf"
+    }
+   ]
+  },
+  "remoteWitnessing": {
+   "status": "not-allowed",
+   "note": "ND's UEWA omits the electronic-presence option; no remote provision found (absence-based).",
+   "cites": [],
+   "acknowledgmentForm": null
+  },
+  "communityProperty": {
+   "regime": "separate",
+   "note": "Not a community-property state.",
+   "cites": []
+  },
+  "statutoryWillForm": {
+   "exists": false,
+   "cite": null
+  },
+  "routeToLawyer": {
+   "always": false,
+   "reasons": [
+    "Notarized will without witnesses (N.D.C.C. §30.1-08-02(1)(c)(2)); other states may not recognize it",
+    "Electronic wills (N.D.C.C. ch. 30.1-37)",
+    "Elective share (N.D.C.C. ch. 30.1-05; not read)"
+   ],
+   "matterTriggers": [
+    "multi-state-real-estate",
+    "property-abroad"
+   ]
+  },
+  "sources": [
+   {
+    "cite": "N.D.C.C. §30.1-08-02",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://ndlegis.gov/cencode/t30-1c08.pdf"
+   },
+   {
+    "cite": "N.D.C.C. §30.1-08-01",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://ndlegis.gov/cencode/t30-1c08.pdf"
+   },
+   {
+    "cite": "N.D.C.C. §30.1-08-04",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://ndlegis.gov/cencode/t30-1c08.pdf"
+   },
+   {
+    "cite": "N.D.C.C. §30.1-08-05",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://ndlegis.gov/cencode/t30-1c08.pdf"
+   },
+   {
+    "cite": "N.D.C.C. §30.1-08-06",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://ndlegis.gov/cencode/t30-1c08.pdf"
+   },
+   {
+    "cite": "N.D.C.C. §30.1-37-04",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://ndlegis.gov/cencode/t30-1c37.pdf"
+   },
+   {
+    "cite": "N.D.C.C. §30.1-37-06",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://ndlegis.gov/cencode/t30-1c37.pdf"
+   }
+  ],
+  "todos": [
+   "UEWA enactment session law and effective date not confirmed.",
+   "Remote 'not-allowed' absence-based.",
+   "Elective share not read."
+  ],
+  "verified": "draft",
+  "lastReviewed": null,
+  "reviewedBy": null
+ },
+ {
+  "id": "us-ak",
+  "code": "AK",
+  "name": "Alaska",
+  "execution": {
+   "cite": {
+    "cite": "AS 13.12.502",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=13.12.501&secEnd=13.12.506"
+   },
+   "attestationRequiredByStatute": true,
+   "notaryRequired": false,
+   "notaryCites": [
+    {
+     "cite": "AS 13.12.502",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=13.12.501&secEnd=13.12.506"
+    }
+   ]
+  },
+  "witnesses": {
+   "count": 2,
+   "countCite": {
+    "cite": "AS 13.12.502",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=13.12.501&secEnd=13.12.506"
+   },
+   "qualifications": "Any individual generally competent to be a witness (AS 13.12.505(a)). Testator 18+ and of sound mind (AS 13.12.501).",
+   "interestedWitnessRule": "No penalty: interested witness does not invalidate the will (AS 13.12.505(b)).",
+   "interestedWitnessCites": [
+    {
+     "cite": "AS 13.12.505",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=13.12.501&secEnd=13.12.506"
+    }
+   ],
+   "notes": []
+  },
+  "attestation": {
+   "oathRequired": false,
+   "oathWording": null,
+   "cites": [
+    {
+     "cite": "AS 13.12.502",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=13.12.501&secEnd=13.12.506"
+    }
+   ],
+   "notes": [
+    "No oath required."
+   ]
+  },
+  "selfProvingAffidavit": {
+   "type": "one-step",
+   "formLabel": null,
+   "statutoryText": null,
+   "officerRequired": true,
+   "cites": [
+    {
+     "cite": "AS 13.12.504",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=13.12.501&secEnd=13.12.506"
+    }
+   ],
+   "notes": [
+    "One-step AS 13.12.504(a) and two-step 13.12.504(b); caption uses 'Judicial District'. Text in batch-05.md."
+   ]
+  },
+  "electronicWills": {
+   "status": "not-recognized",
+   "note": "No e-will statute found; SB 90 (2021) not enacted.",
+   "cites": []
+  },
+  "remoteWitnessing": {
+   "status": "not-allowed",
+   "note": "No remote provision found (absence-based).",
+   "cites": [],
+   "acknowledgmentForm": null
+  },
+  "communityProperty": {
+   "regime": "elective-community",
+   "note": "Opt-in community property by agreement or community property trust (AS 34.77.030(a) and 34.77.100); one-half interest each (34.77.030(c)).",
+   "cites": [
+    {
+     "cite": "AS 34.77.030",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=34.77.010&secEnd=34.77.110"
+    },
+    {
+     "cite": "AS 34.77.100",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=34.77.010&secEnd=34.77.110"
+    }
+   ]
+  },
+  "statutoryWillForm": {
+   "exists": false,
+   "cite": null
+  },
+  "routeToLawyer": {
+   "always": false,
+   "reasons": [
+    "Opt-in community property agreement or trust (AS 34.77)",
+    "Elective share (AS 13.12.202; not read)"
+   ],
+   "matterTriggers": [
+    "multi-state-real-estate",
+    "property-abroad"
+   ]
+  },
+  "sources": [
+   {
+    "cite": "AS 13.12.502",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=13.12.501&secEnd=13.12.506"
+   },
+   {
+    "cite": "AS 13.12.501",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=13.12.501&secEnd=13.12.506"
+   },
+   {
+    "cite": "AS 13.12.504",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=13.12.501&secEnd=13.12.506"
+   },
+   {
+    "cite": "AS 13.12.505",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=13.12.501&secEnd=13.12.506"
+   },
+   {
+    "cite": "AS 13.12.506",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=13.12.501&secEnd=13.12.506"
+   },
+   {
+    "cite": "AS 13.06.068",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=13.06.068&secEnd=13.06.068"
+   },
+   {
+    "cite": "AS 34.77.030",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=34.77.010&secEnd=34.77.110"
+   },
+   {
+    "cite": "AS 34.77.100",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=34.77.010&secEnd=34.77.110"
+   }
+  ],
+  "todos": [
+   "E-will/remote absence-based; SB 90 status from search result.",
+   "Elective share not read."
+  ],
+  "verified": "draft",
+  "lastReviewed": null,
+  "reviewedBy": null
+ },
+ {
+  "id": "us-dc",
+  "code": "DC",
+  "name": "District of Columbia",
+  "execution": {
+   "cite": {
+    "cite": "D.C. Code §18-103",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-103"
+   },
+   "attestationRequiredByStatute": true,
+   "notaryRequired": false,
+   "notaryCites": [
+    {
+     "cite": "D.C. Code §18-103",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-103"
+    }
+   ]
+  },
+  "witnesses": {
+   "count": 2,
+   "countCite": {
+    "cite": "D.C. Code §18-103",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-103"
+   },
+   "qualifications": "'Credible' witnesses; an interested witness is still competent (§18-104(d)); creditors are competent (§18-106). E-will witnesses must be residents of and physically in a state (§18-905(a)(3)).",
+   "interestedWitnessRule": "Gift to an attesting witness is void except up to the witness's intestate share (§18-104).",
+   "interestedWitnessCites": [
+    {
+     "cite": "D.C. Code §18-104",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-104"
+    }
+   ],
+   "notes": []
+  },
+  "attestation": {
+   "oathRequired": false,
+   "oathWording": null,
+   "cites": [
+    {
+     "cite": "D.C. Code §18-103",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-103"
+    }
+   ],
+   "notes": [
+    "No oath required."
+   ]
+  },
+  "selfProvingAffidavit": {
+   "type": "none",
+   "formLabel": null,
+   "statutoryText": null,
+   "officerRequired": null,
+   "cites": [
+    {
+     "cite": "D.C. Code §18-908",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-908"
+    }
+   ],
+   "notes": [
+    "No self-proving procedure for paper wills found in D.C. Code Title 18 ch. 1 (absence-based). E-wills may be self-proved at execution (§18-908); statutory e-will text in batch-05.md."
+   ]
+  },
+  "electronicWills": {
+   "status": "recognized",
+   "note": "UEWA, D.C. Code §§18-901 to 18-911 (D.C. Law 24-296); applies to decedents dying on/after 2020-05-27 (§18-911); e-will harmless error §18-906.",
+   "cites": [
+    {
+     "cite": "D.C. Code §18-903",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-903"
+    },
+    {
+     "cite": "D.C. Code §18-905",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-905"
+    },
+    {
+     "cite": "D.C. Code §18-906",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-906"
+    },
+    {
+     "cite": "D.C. Code §18-911",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-911"
+    }
+   ]
+  },
+  "remoteWitnessing": {
+   "status": "allowed-with-conditions",
+   "note": "E-wills only: electronic presence; witnesses resident and physically located in a state (§18-905(a)(3)).",
+   "cites": [
+    {
+     "cite": "D.C. Code §18-905",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-905"
+    },
+    {
+     "cite": "D.C. Code §18-902",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-902"
+    }
+   ],
+   "acknowledgmentForm": null
+  },
+  "communityProperty": {
+   "regime": "separate",
+   "note": "Not a community-property jurisdiction.",
+   "cites": []
+  },
+  "statutoryWillForm": {
+   "exists": false,
+   "cite": null
+  },
+  "routeToLawyer": {
+   "always": false,
+   "reasons": [
+    "Interested-witness gift voiding (D.C. Code §18-104)",
+    "Electronic wills and remote witnesses (D.C. Code §§18-901 to 18-911)",
+    "No self-proving affidavit for paper wills",
+    "Elective share (D.C. Code §19-113; not read)"
+   ],
+   "matterTriggers": [
+    "multi-state-real-estate",
+    "property-abroad"
+   ]
+  },
+  "sources": [
+   {
+    "cite": "D.C. Code §18-103",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-103"
+   },
+   {
+    "cite": "D.C. Code §18-102",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-102"
+   },
+   {
+    "cite": "D.C. Code §18-104",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-104"
+   },
+   {
+    "cite": "D.C. Code §18-107",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-107"
+   },
+   {
+    "cite": "D.C. Code §18-905",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-905"
+   },
+   {
+    "cite": "D.C. Code §18-908",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-908"
+   },
+   {
+    "cite": "D.C. Code §18-911",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/18-911"
+   }
+  ],
+  "todos": [
+   "Paper self-proving 'none' is absence-based (Title 18 ch. 1 only; Title 16 probate procedure not searched).",
+   "Out-of-state execution rule for paper wills still not located.",
+   "Elective share §19-113 not read."
+  ],
+  "verified": "draft",
+  "lastReviewed": null,
+  "reviewedBy": null
+ },
+ {
+  "id": "us-vt",
+  "code": "VT",
+  "name": "Vermont",
+  "execution": {
+   "cite": {
+    "cite": "14 V.S.A. §5",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.vermont.gov/statutes/section/14/001/00005"
+   },
+   "attestationRequiredByStatute": true,
+   "notaryRequired": false,
+   "notaryCites": [
+    {
+     "cite": "14 V.S.A. §5",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://legislature.vermont.gov/statutes/section/14/001/00005"
+    }
+   ]
+  },
+  "witnesses": {
+   "count": 2,
+   "countCite": {
+    "cite": "14 V.S.A. §5",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.vermont.gov/statutes/section/14/001/00005"
+   },
+   "qualifications": "'Credible' witnesses; no age stated (§5). Testator 18+ or emancipated, sound mind (§1).",
+   "interestedWitnessRule": "Gift to a subscribing witness or spouse is voidable unless there are two other competent subscribing witnesses (§10).",
+   "interestedWitnessCites": [
+    {
+     "cite": "14 V.S.A. §10",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://legislature.vermont.gov/statutes/section/14/001/00010"
+    }
+   ],
+   "notes": [
+    "Military: 14 V.S.A. §7(a) (active military service) and §7(b) (10 U.S.C. §1044d wills)."
+   ]
+  },
+  "attestation": {
+   "oathRequired": false,
+   "oathWording": null,
+   "cites": [
+    {
+     "cite": "14 V.S.A. §5",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://legislature.vermont.gov/statutes/section/14/001/00005"
+    }
+   ],
+   "notes": [
+    "No oath required for execution; witnesses sign in the presence of the testator and each other."
+   ]
+  },
+  "selfProvingAffidavit": {
+   "type": "one-step",
+   "formLabel": null,
+   "statutoryText": null,
+   "officerRequired": true,
+   "cites": [
+    {
+     "cite": "14 V.S.A. §108",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://legislature.vermont.gov/statutes/section/14/003/00108"
+    }
+   ],
+   "notes": [
+    "Sworn acknowledgment of testator and witnesses before a notary or oath official in the place of execution, on four statutory elements (§108). No statutory form text."
+   ]
+  },
+  "electronicWills": {
+   "status": "not-recognized",
+   "note": "No e-will provision found (absence-based).",
+   "cites": []
+  },
+  "remoteWitnessing": {
+   "status": "unknown",
+   "note": "§5(b) remote presence applies only while the Emergency Rules for Remote Notarial Acts are in effect and only for §108 self-proved wills; the rules reportedly ended 2025-02-26 (snippet).",
+   "cites": [
+    {
+     "cite": "14 V.S.A. §5(b)",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://legislature.vermont.gov/statutes/section/14/001/00005"
+    }
+   ],
+   "acknowledgmentForm": null
+  },
+  "communityProperty": {
+   "regime": "separate",
+   "note": "Not a community-property state.",
+   "cites": []
+  },
+  "statutoryWillForm": {
+   "exists": false,
+   "cite": null
+  },
+  "routeToLawyer": {
+   "always": false,
+   "reasons": [
+    "Interested-witness gift voidable (14 V.S.A. §10)",
+    "Military wills (14 V.S.A. §7)",
+    "Remote execution under 14 V.S.A. §5(b) depends on emergency notary rules that appear to have ended",
+    "Elective share (14 V.S.A. §319; not read)"
+   ],
+   "matterTriggers": [
+    "multi-state-real-estate",
+    "property-abroad"
+   ]
+  },
+  "sources": [
+   {
+    "cite": "14 V.S.A. §5",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.vermont.gov/statutes/section/14/001/00005"
+   },
+   {
+    "cite": "14 V.S.A. §1",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.vermont.gov/statutes/section/14/001/00001"
+   },
+   {
+    "cite": "14 V.S.A. §7",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.vermont.gov/statutes/section/14/001/00007"
+   },
+   {
+    "cite": "14 V.S.A. §10",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.vermont.gov/statutes/section/14/001/00010"
+   },
+   {
+    "cite": "14 V.S.A. §108",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.vermont.gov/statutes/section/14/003/00108"
+   },
+   {
+    "cite": "14 V.S.A. §112",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://legislature.vermont.gov/statutes/section/14/003/00112"
+   }
+  ],
+  "todos": [
+   "§5(b): whether the Emergency Rules for Remote Notarial Acts are still in effect (snippet says ended 2025-02-26).",
+   "§7(a) military privilege: whether 'as he or she might otherwise have done' permits an unwitnessed holographic will is not settled by the statute.",
+   "Elective share §319 not read."
+  ],
+  "verified": "draft",
+  "lastReviewed": null,
+  "reviewedBy": null
+ },
+ {
+  "id": "us-wy",
+  "code": "WY",
+  "name": "Wyoming",
+  "execution": {
+   "cite": {
+    "cite": "Wyo. Stat. §2-6-112",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+   },
+   "attestationRequiredByStatute": true,
+   "notaryRequired": false,
+   "notaryCites": [
+    {
+     "cite": "Wyo. Stat. §2-6-112",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+    }
+   ]
+  },
+  "witnesses": {
+   "count": 2,
+   "countCite": {
+    "cite": "Wyo. Stat. §2-6-112",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+   },
+   "qualifications": "Any person generally competent to be a witness (§2-6-115). Testator of legal age and sound mind (§2-6-101).",
+   "interestedWitnessRule": "Witness takes nothing unless two disinterested competent witnesses; keeps up to the intestate share (§2-6-112(a)).",
+   "interestedWitnessCites": [
+    {
+     "cite": "Wyo. Stat. §2-6-112",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+    }
+   ],
+   "notes": []
+  },
+  "attestation": {
+   "oathRequired": false,
+   "oathWording": null,
+   "cites": [
+    {
+     "cite": "Wyo. Stat. §2-6-112",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+    }
+   ],
+   "notes": [
+    "No oath required."
+   ]
+  },
+  "selfProvingAffidavit": {
+   "type": "one-step",
+   "formLabel": null,
+   "statutoryText": null,
+   "officerRequired": true,
+   "cites": [
+    {
+     "cite": "Wyo. Stat. §2-6-114",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+    }
+   ],
+   "notes": [
+    "One-step §2-6-114(a) (also satisfies §2-6-112 signing per (b)) and §2-6-114(c) at or after execution; forms allow remote/e-signing witnesses. Text in batch-05.md."
+   ]
+  },
+  "electronicWills": {
+   "status": "unknown",
+   "note": "No e-will act; witnesses may sign electronically under §2-6-112(b); testator e-signature not addressed.",
+   "cites": [
+    {
+     "cite": "Wyo. Stat. §2-6-112(b)",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+    }
+   ]
+  },
+  "remoteWitnessing": {
+   "status": "allowed-with-conditions",
+   "note": "Witnesses may appear by real-time audio-video and sign electronically (§2-6-112(b); 2023 SF0099).",
+   "cites": [
+    {
+     "cite": "Wyo. Stat. §2-6-112(b)",
+     "source": "Researchy batch-05 2026-10-08",
+     "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+    }
+   ],
+   "acknowledgmentForm": null
+  },
+  "communityProperty": {
+   "regime": "separate",
+   "note": "Not a community-property state.",
+   "cites": []
+  },
+  "statutoryWillForm": {
+   "exists": false,
+   "cite": null
+  },
+  "routeToLawyer": {
+   "always": false,
+   "reasons": [
+    "Remote and electronically signing witnesses (Wyo. Stat. §2-6-112(b))",
+    "Elective share (Wyo. Stat. §2-5-101)",
+    "Interested-witness purge (Wyo. Stat. §2-6-112(a))"
+   ],
+   "matterTriggers": [
+    "multi-state-real-estate",
+    "property-abroad"
+   ]
+  },
+  "sources": [
+   {
+    "cite": "Wyo. Stat. §2-6-112",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+   },
+   {
+    "cite": "Wyo. Stat. §2-6-101",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+   },
+   {
+    "cite": "Wyo. Stat. §2-6-113",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+   },
+   {
+    "cite": "Wyo. Stat. §2-6-114",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+   },
+   {
+    "cite": "Wyo. Stat. §2-6-115",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+   },
+   {
+    "cite": "Wyo. Stat. §2-6-116",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+   },
+   {
+    "cite": "Wyo. Stat. §2-5-101",
+    "source": "Researchy batch-05 2026-10-08",
+    "url": "https://wyoleg.gov/statutes/compress/title02.pdf"
+   }
+  ],
+  "todos": [
+   "§2-6-112(b) enactment (2023 SF0099, ch. 170, eff. 2023-07-01) from search results only.",
+   "E-will status 'unknown': testator e-signature not addressed."
+  ],
+  "verified": "draft",
+  "lastReviewed": null,
+  "reviewedBy": null
+ }
+]

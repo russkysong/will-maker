@@ -1,0 +1,12 @@
+{
+  "id": "A-AC4-support-waiver-counsel",
+  "ac": "A-AC4",
+  "state": "CA",
+  "enforcedAgainst": [
+    "B"
+  ],
+  "lawyerB": {
+    "name": "Any Lawyer of B's choosing",
+    "email": "lawyer-b@example.invalid"
+  }
+}

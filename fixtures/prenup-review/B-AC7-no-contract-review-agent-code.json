@@ -1,0 +1,15 @@
+{
+  "id": "B-AC7-no-contract-review-agent-code",
+  "ac": "B-AC7",
+  "forbiddenPatterns": [
+    "contract-review-agent",
+    "contract_review_agent",
+    "contractReviewAgent"
+  ],
+  "allowedFiles": [
+    "docs/cuts/WM-2026-10-11-prenup-and-review.md",
+    "docs/prenup-review-checks.mjs",
+    "fixtures/prenup-review/B-AC7-no-contract-review-agent-code.json",
+    "docs/PRENUP-AND-REVIEW.md"
+  ]
+}

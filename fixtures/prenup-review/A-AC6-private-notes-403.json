@@ -1,0 +1,15 @@
+{
+  "id": "A-AC6-private-notes-403",
+  "ac": "A-AC6",
+  "state": "CA",
+  "lawyerA": {
+    "name": "Counsel A",
+    "email": "counsel-a@example.invalid"
+  },
+  "lawyerB": {
+    "name": "Other Counsel",
+    "email": "other@example.invalid"
+  },
+  "noteA": "A privately: keep the cabin out of the home clause.",
+  "noteB": "B privately: will accept waiver only with a sunset."
+}

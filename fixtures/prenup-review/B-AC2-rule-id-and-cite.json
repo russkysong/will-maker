@@ -1,0 +1,42 @@
+{
+  "id": "B-AC2-rule-id-and-cite",
+  "ac": "B-AC2",
+  "docs": [
+    {
+      "docType": "will",
+      "state": "TX",
+      "text": "LAST WILL AND TESTAMENT OF PAT DOE. I revoke all prior wills and codicils. I appoint Alex Doe as Executor. I give my car to Sam Doe. Signed by the testator in the presence of two witnesses, who attest below. Witness: ______ Witness: ______"
+    },
+    {
+      "docType": "prenup",
+      "state": "CA",
+      "text": "PREMARITAL AGREEMENT. Child support shall not exceed $500 per month. Each party waives spousal support."
+    },
+    {
+      "docType": "will",
+      "state": "VA",
+      "text": "My minor child is Pat Doe. I give my car to Sam Doe."
+    },
+    {
+      "docType": "will",
+      "state": "VA",
+      "text": "Handwritten will. I give my car to Sam Doe.",
+      "handwritten": true
+    }
+  ],
+  "expectRuleIds": [
+    "will-residuary-missing",
+    "will-executor-missing",
+    "will-guardian-missing",
+    "will-revocation-missing",
+    "will-attestation-missing",
+    "will-signature-missing",
+    "will-holographic-jurisdiction-warning",
+    "review-text-only",
+    "prenup-disclosure-missing",
+    "prenup-support-waiver-no-counsel",
+    "prenup-counsel-missing",
+    "prenup-seven-day-missing",
+    "prenup-child-support-affected"
+  ]
+}

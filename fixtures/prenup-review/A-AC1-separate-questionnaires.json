@@ -1,0 +1,25 @@
+{
+  "id": "A-AC1-separate-questionnaires",
+  "ac": "A-AC1",
+  "state": "CA",
+  "answers": {
+    "A": {
+      "separateProperty": "yes",
+      "earningsDuringMarriage": "community",
+      "homeOwnership": "joint",
+      "spousalSupport": "waive",
+      "debts": "separate"
+    },
+    "B": {
+      "separateProperty": "yes",
+      "earningsDuringMarriage": "separate",
+      "homeOwnership": "joint",
+      "spousalSupport": "keep",
+      "debts": "separate"
+    }
+  },
+  "expectDifferences": [
+    "earningsDuringMarriage",
+    "spousalSupport"
+  ]
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "cite": "Va. Code § 64.2-403",
+    "title": "Execution of wills",
+    "when": "Closing / formalities",
+    "summary": "Writing; signature or directed signature; two competent witnesses present together who subscribe in the testator’s presence. No attestation form required by statute.",
+    "href": "https://law.lis.virginia.gov/vacode/title64.2/chapter4/section64.2-403/"
+  },
+  {
+    "cite": "Va. Code § 64.2-452",
+    "title": "Self-proving affidavit",
+    "when": "Closing / probate proof",
+    "summary": "Optional statutory officer’s certificate — venue, appearances, sworn declarations, subscribed/sworn acknowledgment. Not a bare Notary line.",
+    "href": "https://law.lis.virginia.gov/vacode/title64.2/section64.2-452/"
+  },
+  {
+    "cite": "Va. Code § 64.2-453",
+    "title": "Self-proving (acknowledgment form)",
+    "when": "Closing / probate proof",
+    "summary": "Alternate statutory self-proving certificate form.",
+    "href": "https://law.lis.virginia.gov/vacode/title64.2/section64.2-453/"
+  },
+  {
+    "cite": "UPC § 2-502",
+    "title": "Execution; witnesses",
+    "when": "Closing / formalities",
+    "summary": "Model attested-will formalities; two witnesses is the usual floor in adopting states."
+  },
+  {
+    "cite": "UPC § 2-504",
+    "title": "Self-proved will",
+    "when": "Closing / probate proof",
+    "summary": "One-step and two-step self-proving forms used as the national form-bank baseline."
+  },
+  {
+    "cite": "Testamentary capacity",
+    "title": "Four-point test at execution",
+    "when": "Contest / ceremony record",
+    "summary": "Nature of act; nature/extent of property; natural objects of bounty; nature of the disposition — tested on the day of execution."
+  },
+  {
+    "cite": "Undue influence",
+    "title": "Overborne free will",
+    "when": "Contest hygiene",
+    "summary": "Exerted influence; overpowered will; but-for causation. Presumption often from confidential relationship + procurement + unnatural gift."
+  },
+  {
+    "cite": "No-contest / in terrorem",
+    "title": "Forfeiture on contest",
+    "when": "Contest hygiene",
+    "summary": "Useful only if the beneficiary has something to lose; pair with nominal gift or plain-language omission reasons."
+  },
+  {
+    "cite": "Pretermitted / omitted child",
+    "title": "After-born & after-adopted",
+    "when": "Family / residue drafting",
+    "summary": "Children born or adopted after execution may take a statutory share unless intentional omission or after-born language appears."
+  },
+  {
+    "cite": "Guardian vs property path",
+    "title": "Person ≠ money",
+    "when": "Fiduciaries / minors",
+    "summary": "Guardian of the person for custody; route money via trust, UTMA custodian, or conservatorship."
+  },
+  {
+    "cite": "Slayer / bars",
+    "title": "Bars to succession",
+    "when": "Intestacy / policy",
+    "summary": "Felonious killer typically treated as predeceased; check local statute."
+  },
+  {
+    "cite": "RAP / perpetuities",
+    "title": "Private vs charitable",
+    "when": "Trusts (later modules)",
+    "summary": "Common-law RAP concerns private estates; charitable trusts are typically exempt / perpetual."
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "id": "B-AC3-residuary-phrasings",
+  "ac": "B-AC3",
+  "source": "QA 2026-10-11 finding 4c",
+  "state": "VA",
+  "prefix": "LAST WILL AND TESTAMENT OF PAT DOE. I revoke all prior wills. I appoint Alex Doe as Executor. Signed by the testator before two witnesses, who attest below. ",
+  "present": [
+    "I give all the rest of my property to Sam Doe.",
+    "I give the rest, residue and remainder of my estate to Sam Doe.",
+    "I give everything else I own to Sam Doe.",
+    "I give the remainder of my estate to Sam Doe.",
+    "I give all my remaining property to Sam Doe.",
+    "I give the rest of my estate to Sam Doe, but if Sam Doe does not survive me, to Pat Roe.",
+    "I give the balance of my estate to Sam Doe."
+  ],
+  "negated": [
+    "I make no residuary gift.",
+    "I do not dispose of the residue of my estate.",
+    "I leave nothing of the rest of my estate to anyone and make no residuary gift."
+  ],
+  "absent": [
+    "I give my car to Sam Doe."
+  ]
+}
