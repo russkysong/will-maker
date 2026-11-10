@@ -2,7 +2,7 @@
 
 Lawyer-first will drafter for **all 50 U.S. states + DC**: one shared, UPC-aligned will core plus one data pack per jurisdiction. Deterministic drafting, a text checklist (Detector), and optional BYO-AI instructions. **Not** a complete estate-plan product.
 
-> **Scope note (2026-10-08).** Earlier docs described a "Virginia attorney-review prototype" with new jurisdictions deferred. The owner never chose a Virginia-only product: Virginia was picked by a coding agent on 2026-10-02 because the source course material is Virginia-based, and two automated audits that afternoon turned "Virginia first" into "no new states" without a recorded decision by her. That lock is removed. Virginia stays as the first **full** pack and the pilot reference fixture.
+Virginia is the first **full** pack and the pilot reference fixture.
 
 ## Status of state data
 
