@@ -12,6 +12,17 @@ dist
 dist-ssr
 *.local
 
+# Secrets. Vite loads .env; Wrangler loads .dev.vars. *.local does not cover either.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Wrangler local state (dev persistence and cache)
+.wrangler/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
