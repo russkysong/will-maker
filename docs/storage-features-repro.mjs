@@ -24,7 +24,7 @@ const storage = {
 }
 const project = (workspace) => JSON.stringify({ format: 'will-maker-project', version: 1, workspace })
 const workspace = createWorkspace()
-assert.equal(workspace.options.packId, 'us-va')
+assert.equal(workspace.options.packId, 'us-upc-core')
 assert.equal(workspace.review.text, '')
 assert.deepEqual(workspace.library, [])
 workspace.options.testatorFullName = 'Client One'

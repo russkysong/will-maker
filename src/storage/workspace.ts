@@ -1,9 +1,5 @@
 import { createDefaultOptions } from '../engine/defaults'
-import { packs } from '../packs'
-import { STATE_CODES } from '../packs/schema'
-import type { LibraryClause, PackId, ReviewState, WillOptions } from '../packs/schema'
-
-const PACK_IDS = Object.keys(packs) as PackId[]
+import type { LibraryClause, ReviewState, WillOptions } from '../packs/schema'
 
 export interface WorkspaceData {
   options: WillOptions
@@ -23,13 +19,6 @@ const mattersKey = 'will-maker:matters:v1'
 const maxProjectBytes = 5 * 1024 * 1024
 const optionalDefaults = {
   consentToDigitalContentDisclosure: false,
-  ownsRealEstateInOtherStates: false,
-  ownsPropertyAbroad: false,
-  executionForm: 'attested',
-  holographicSignedIn: '',
-  holographicMilitaryConditionsMet: false,
-  holographicDated: false,
-  holographicHasTypedText: false,
   debtsPolicy: 'omit',
   mortgagePolicy: 'omit',
   personalPropertyPlan: 'omit',
@@ -95,8 +84,7 @@ function options(value: unknown): WillOptions {
   const defaults = { ...createDefaultOptions(), ...optionalDefaults }
   const result: Record<string, unknown> = {}
   const enums: Record<string, readonly (string | number)[]> = {
-    packId: PACK_IDS, uiMode: ['lawyer', 'consumer'],
-    executionForm: ['attested', 'holographic'], holographicSignedIn: ['', ...STATE_CODES],
+    packId: ['us-va', 'us-dc', 'us-upc-core'], uiMode: ['lawyer', 'consumer'],
     propertyPath: ['trust', 'utma', 'conservator', 'none'],
     residueMode: ['spouse_then_children', 'children_equal', 'named_percent', 'charity'],
     witnessCount: [2, 3], debtsPolicy: ['omit', 'residue'],
@@ -139,7 +127,7 @@ function workspace(value: unknown): WorkspaceData {
     options: options(data.options),
     review: {
       text: string(review.text, 'review.text', 2 * 1024 * 1024),
-      packId: choice(review.packId, 'review.packId', PACK_IDS),
+      packId: choice(review.packId, 'review.packId', ['us-va', 'us-dc', 'us-upc-core']),
       executionType: choice(review.executionType, 'review.executionType', ['typed', 'holographic', 'unsure']),
       baselineText: string(review.baselineText, 'review.baselineText', 2 * 1024 * 1024),
       hasRun: boolean(review.hasRun, 'review.hasRun'),
@@ -152,7 +140,7 @@ function workspace(value: unknown): WorkspaceData {
         id: nonempty(clause.id, `${path}.id`), title: string(clause.title, `${path}.title`),
         text: string(clause.text, `${path}.text`), source: string(clause.source, `${path}.source`),
         version: string(clause.version, `${path}.version`),
-        packId: choice(clause.packId, `${path}.packId`, [...PACK_IDS, 'general' as const]),
+        packId: choice(clause.packId, `${path}.packId`, ['us-va', 'us-dc', 'us-upc-core', 'general']),
         updatedAt: nonempty(clause.updatedAt, `${path}.updatedAt`),
       }
     }), 'library'),
@@ -186,7 +174,7 @@ function envelope(value: unknown, format: string): Record<string, unknown> {
 export function createWorkspace(): WorkspaceData {
   return {
     options: { ...createDefaultOptions(), ...optionalDefaults, customClauses: [], nonProbateAssets: [] },
-    review: { text: '', packId: 'us-va', executionType: 'typed', baselineText: '', hasRun: false, compareDraft: false, sourceName: '' },
+    review: { text: '', packId: 'us-upc-core', executionType: 'typed', baselineText: '', hasRun: false, compareDraft: false, sourceName: '' },
     library: [],
   }
 }

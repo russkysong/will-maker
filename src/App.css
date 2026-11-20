@@ -142,12 +142,6 @@ body { margin: 0; min-height: 100vh; background: var(--bg); }
   .top .workspace-nav { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
 }
 
-/* Narrow phones: the tab strip wraps inside the header instead of widening the page. */
-@media (max-width: 560px) {
-  .top-controls { min-width: 0; max-width: 100%; }
-  .seg { flex-wrap: wrap; max-width: 100%; }
-}
-
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -205,16 +199,8 @@ body { margin: 0; min-height: 100vh; background: var(--bg); }
   border-radius: var(--radius);
   padding: 1rem 1.1rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
-
-.single select,
-.single textarea { max-width: 100%; }
-
-/* A wide table scrolls inside its own box instead of widening the page. */
-.table-scroll { overflow-x: auto; max-width: 100%; }
-.table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .single .preview-frame {
   min-height: 50vh;
@@ -300,16 +286,6 @@ body { margin: 0; min-height: 100vh; background: var(--bg); }
   background: var(--surface-3);
   padding: 0.5rem 0.65rem;
   border-radius: 8px;
-}
-
-.pack-facts {
-  font-size: 0.82rem;
-  margin: 0.5rem 0;
-  padding-left: 1.1rem;
-}
-
-.pack-facts li + li {
-  margin-top: 0.2rem;
 }
 
 .field input,
@@ -504,28 +480,6 @@ body { margin: 0; min-height: 100vh; background: var(--bg); }
 .wiki-muted { color: var(--muted-2); }
 .wiki-card-foot a { color: var(--primary); font-weight: 600; text-decoration: none; }
 .wiki-card-foot a:hover { text-decoration: underline; }
-
-/* State-pack open research items */
-.open-items-banner {
-  border: 2px solid #b45309;
-  background: #fffbeb;
-  color: #78350f;
-  padding: 0.5rem 0.9rem;
-  border-radius: 6px;
-  margin-bottom: 0.9rem;
-  font-size: 0.85rem;
-}
-.open-items-banner .open-todos {
-  margin: 0.4rem 0 0 1.2rem;
-  padding: 0;
-  font-size: 0.8rem;
-}
-.scope-note { color: #7f1d1d; font-weight: 600; font-size: 0.9rem; }
-.notice-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: grid; gap: 0.4rem; }
-.notice { border-left: 4px solid #9ca3af; padding: 0.35rem 0.6rem; font-size: 0.85rem; background: #f9fafb; }
-.notice-block { border-left-color: #b91c1c; background: #fef2f2; }
-.notice-warn-strong { border-left-color: #c2410c; background: #fff7ed; }
-.notice-warn { border-left-color: #ca8a04; }
 
 ::selection { background: #d9e8dc; color: #173b31; }
 input, textarea { caret-color: var(--primary); }

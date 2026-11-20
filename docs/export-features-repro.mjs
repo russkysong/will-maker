@@ -111,7 +111,7 @@ export * from './src/engine/exportDocuments.ts';`,
     const { text, xml } = await readDocument(await exportWillDocx(unsafe))
     assert.ok(text.includes(unsafe.testatorFullName))
     assert.ok(text.includes(unsafe.specificGifts[0].description))
-    assert.ok(text.includes('Working draft — unresolved issues'))
+    assert.ok(text.includes('Unresolved issues'))
     assert.ok(text.includes('INCOMPLETE gift'))
     assert.equal(normalize(text), expectedText(renderWillHtml(unsafe)))
     assert.ok(!xml.includes('<script>'))

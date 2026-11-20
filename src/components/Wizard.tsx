@@ -1,19 +1,6 @@
 import type { ReactNode } from 'react'
-import type { StateCode, WillOptions } from '../packs/schema'
-import { getPack, listPacks } from '../packs'
-import { CORE_EXPLANATIONS } from '../core/upcCore'
-import { todoTextFor } from '../engine/displayText'
-import {
-  effectiveWitnessCount,
-  openItemsNoticeText,
-  electronicWillStatusText,
-  evaluateJurisdiction,
-  executionCiteText,
-  recommendedWitnessCount,
-  remoteWitnessingStatusText,
-  spaCiteText,
-  statutoryWillFormText,
-} from '../engine/jurisdiction'
+import type { WillOptions } from '../packs/schema'
+import { getPack } from '../packs'
 
 interface Props {
   options: WillOptions
@@ -50,55 +37,22 @@ export function Wizard({ options, onChange }: Props) {
     onChange({ ...options, [key]: value })
 
   const tip = (key: string) =>
-    options.uiMode === 'consumer' ? (pack.explanations ?? CORE_EXPLANATIONS)[key] ?? CORE_EXPLANATIONS[key] : undefined
-  const floor = effectiveWitnessCount(pack)
-  const recommended = recommendedWitnessCount(pack)
-  const witnessChoices = [...new Set([floor, recommended, recommended + 1])].sort((a, b) => a - b)
-  const notices = evaluateJurisdiction(options)
-  const holoNotices = notices.filter((n) => n.id.startsWith('holo-') || n.id === 'handwritten-amendment')
-  const choosePack = (packId: WillOptions['packId']) => {
-    const next = getPack(packId)
-    onChange({
-      ...options,
-      packId,
-      domicileState: next.name,
-      witnessCount: Math.max(options.witnessCount, recommendedWitnessCount(next)),
-      // Mac port: the D.C. paper packet has no self-proving affidavit, so switching to D.C. turns it off (validation blocks it otherwise).
-      includeSelfProvingAffidavit: packId === 'us-dc' ? false : options.includeSelfProvingAffidavit,
-    })
-  }
+    options.uiMode === 'consumer' ? pack.explanations[key] : undefined
 
   return (
     <div className="wizard">
-      {pack.todos.length ? (
-        <div className="open-items-banner" role="status" data-open-todos={pack.todos.length}>
-          <strong>
-            {pack.name} pack — {openItemsNoticeText(pack)}
-          </strong>
-          <details open>
-            <summary>Open items — show list</summary>
-            <ol className="open-todos">
-              {pack.todos.map((t) => (
-                <li key={t}>{todoTextFor(pack.code, t, options.uiMode)}</li>
-              ))}
-            </ol>
-          </details>
-        </div>
-      ) : null}
       <section className="module" id="matter" aria-label="Matter and jurisdiction">
         <h2>1. Matter / jurisdiction</h2>
         {tip('matter') ? <p className="explain">{tip('matter')}</p> : null}
         <div className="grid-2">
-          <Field label="Governing state (domicile) pack" cite={lawyer ? executionCiteText(pack) : undefined}>
+          <Field label="Draft framework" cite={lawyer ? pack.cites.execution : undefined}>
             <select
               value={options.packId}
-              onChange={(e) => choosePack(e.target.value as WillOptions['packId'])}
+              onChange={(e) => onChange({ ...options, packId: e.target.value as WillOptions['packId'], includeSelfProvingAffidavit: e.target.value === 'us-dc' ? false : options.includeSelfProvingAffidavit })}
             >
-              {listPacks().map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name} ({p.code}) — researched pack
-                </option>
-              ))}
+              <option value="us-upc-core">General will</option>
+              <option value="us-va">Virginia · state-specific</option>
+              <option value="us-dc">Washington, D.C. · district-specific</option>
             </select>
           </Field>
           <Field label="Domicile state / district">
@@ -125,25 +79,6 @@ export function Wizard({ options, onChange }: Props) {
           />
           Revoke prior wills and codicils
         </label>
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={options.ownsRealEstateInOtherStates ?? false}
-            onChange={(e) => set('ownsRealEstateInOtherStates', e.target.checked)}
-          />
-          Owns real estate in more than one state
-        </label>
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={options.ownsPropertyAbroad ?? false}
-            onChange={(e) => set('ownsPropertyAbroad', e.target.checked)}
-          />
-          Owns property outside the U.S.
-        </label>
-        {pack.scopeNotes.always ? (
-          <p className="scope-note">{pack.scopeNotes.reasons.join(' ')}</p>
-        ) : null}
       </section>
 
       <section className="module" id="family" aria-label="Family">
@@ -245,9 +180,9 @@ export function Wizard({ options, onChange }: Props) {
                 onChange={(e) => set('propertyPath', e.target.value as WillOptions['propertyPath'])}
               >
                 <option value="none">None specified (required choice)</option>
-                <option value="utma">{options.packId === 'us-dc' ? 'D.C. UTMA custodian (to age 18)' : 'UTMA custodian'}</option>
+                <option value="utma">{options.packId === 'us-dc' ? 'D.C. UTMA custodian (to age 21 by will)' : 'UTMA custodian'}</option>
                 <option value="conservator">{options.packId === 'us-dc' ? 'Guardian of the estate (court)' : 'Conservator (court)'}</option>
-                <option value="trust">Separate trust (not supported here)</option>
+                <option value="trust">Separate trust (attorney must complete — not supported here)</option>
               </select>
             </Field>
             {options.propertyPath !== 'none' ? (
@@ -440,43 +375,21 @@ export function Wizard({ options, onChange }: Props) {
         {tip('closing') ? <p className="explain">{tip('closing')}</p> : null}
         {lawyer ? (
           <p className="cite-block">
-            Execution: <code>{executionCiteText(pack)}</code>
+            Execution: <code>{pack.cites.execution}</code>
             <br />
-            SPA: <code>{spaCiteText(pack)}</code>
-            {pack.execution.attestationRequiredByStatute === true
-              ? ' · Attestation required by statute'
-              : pack.execution.attestationRequiredByStatute === false
-                ? ' · Attestation not required by statute (still included)'
-                : ' · Attestation statute not loaded (included)'}
-            {pack.attestation.oathRequired ? ' · Oath wording required in attestation' : ''}
+            Probate proof: <code>{pack.cites.selfProving}</code>
+            {pack.attestationRequiredByStatute
+              ? ' · Witness attestation required by statute'
+              : ' · Attestation not required by statute (still included)'}
           </p>
         ) : null}
-        <ul className="pack-facts" data-pack-facts={pack.code}>
-          <li data-fact="electronic-wills" data-status={pack.electronicWills.status}>
-            {electronicWillStatusText(pack)}
-          </li>
-          <li data-fact="remote-witnessing" data-status={pack.remoteWitnessing.status}>
-            {remoteWitnessingStatusText(pack)}
-          </li>
-          {statutoryWillFormText(pack) ? <li data-fact="statutory-will-form">{statutoryWillFormText(pack)}</li> : null}
-        </ul>
         <Field label="Witness count">
-          <select value={options.witnessCount} onChange={(e) => set('witnessCount', Number(e.target.value))}>
-            {witnessChoices.map((n) => (
-              <option key={n} value={n}>
-                {n} (
-                {n === floor
-                  ? pack.witnesses.count === null
-                    ? 'shared core default — state count not loaded'
-                    : floor === 0
-                      ? 'statutory floor — no witnesses needed for validity'
-                      : 'statutory floor'
-                  : n === recommended
-                    ? 'recommended — proof at probate / self-proving'
-                    : 'contest / interested-witness hedge'}
-                )
-              </option>
-            ))}
+          <select
+            value={options.witnessCount}
+            onChange={(e) => set('witnessCount', Number(e.target.value) as 2 | 3)}
+          >
+            <option value={2}>2 (statutory floor)</option>
+            <option value={3}>{options.packId === 'us-dc' ? '3 (additional witness; § 18-104 still applies)' : '3 (contest / interested-witness hedge)'}</option>
           </select>
         </Field>
         <label className="check">
@@ -491,82 +404,15 @@ export function Wizard({ options, onChange }: Props) {
           <input
             type="checkbox"
             checked={options.includeSelfProvingAffidavit}
+            disabled={options.packId === 'us-dc' && !options.includeSelfProvingAffidavit}
             onChange={(e) => set('includeSelfProvingAffidavit', e.target.checked)}
           />
-          Include statutory self-proving affidavit
-          {pack.selfProvingAffidavit.type === 'none' ? ` (not available in ${pack.name})` : ''}
+          {options.packId === 'us-dc' ? 'Paper packet: witness attestation and probate proof (§§ 20-312, 20-324)' : 'Include statutory self-proving affidavit'}
         </label>
       </section>
 
-      <section className="module" id="holographic" aria-label="Handwritten (holographic) will">
-        <h2>8. Handwritten (holographic) will</h2>
-        <p className="explain">
-          The engine drafts a typed, witnessed will. Choose “handwritten” only to check whether a holographic will could
-          work in {pack.name}; blocked states stay blocked.
-        </p>
-        <Field label="Execution form">
-          <select
-            value={options.executionForm ?? 'attested'}
-            onChange={(e) => set('executionForm', e.target.value as WillOptions['executionForm'])}
-          >
-            <option value="attested">Typed will, signed with witnesses (default)</option>
-            <option value="holographic">Handwritten (holographic) will</option>
-          </select>
-        </Field>
-        {(options.executionForm ?? 'attested') === 'holographic' ? (
-          <>
-            <Field label="Where was it handwritten and signed?">
-              <select
-                value={options.holographicSignedIn ?? ''}
-                onChange={(e) => set('holographicSignedIn', e.target.value as StateCode | '')}
-              >
-                <option value="">Same as governing state ({pack.name})</option>
-                {listPacks().map((p) => (
-                  <option key={p.code} value={p.code}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={options.holographicDated ?? false}
-                onChange={(e) => set('holographicDated', e.target.checked)}
-              />
-              The handwritten will is dated
-            </label>
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={options.holographicHasTypedText ?? false}
-                onChange={(e) => set('holographicHasTypedText', e.target.checked)}
-              />
-              It contains typed or pre-printed dispositive text
-            </label>
-            {pack.holographic.militaryConditions ? (
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={options.holographicMilitaryConditionsMet ?? false}
-                  onChange={(e) => set('holographicMilitaryConditionsMet', e.target.checked)}
-                />
-                Military / mariner conditions are met: {pack.holographic.militaryConditions}
-              </label>
-            ) : null}
-          </>
-        ) : null}
-        <ul className="notice-list">
-          {holoNotices.map((n) => (
-            <li key={n.id} className={`notice notice-${n.level}`} data-issue={n.id}>
-              <strong>{n.level}</strong> — {n.message}
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="module" id="planning" aria-label="Additional drafting and asset inventory">
-        <h2>9. Additional drafting &amp; planning</h2>
+        <h2>8. Additional drafting &amp; planning</h2>
         <div className="grid-2">
           <Field label="Unsecured debts and administration expenses">
             <select value={options.debtsPolicy ?? 'omit'} onChange={(e) => set('debtsPolicy', e.target.value as WillOptions['debtsPolicy'])}>

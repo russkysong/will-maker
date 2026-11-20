@@ -1,10 +1,10 @@
 export const DRAFT_SECTIONS = [
   ['matter', 'Matter'], ['family', 'Family'], ['fiduciaries', 'Fiduciaries'], ['gifts', 'Gifts'],
-  ['contingency', 'Contingency'], ['contest', 'Contest'], ['closing', 'Signing'], ['holographic', 'Handwritten'], ['planning', 'Planning'],
+  ['contingency', 'Contingency'], ['contest', 'Contest'], ['closing', 'Signing'], ['planning', 'Planning'],
 ] as const
 
 export function issueSection(id: string): string {
-  if (/^holo|holographic/.test(id)) return 'holographic'
+  if (id === 'dc-paper-spa') return 'closing'
   if (/testator/.test(id)) return 'matter'
   if (/executor|guardian|property|trust/.test(id)) return 'fiduciaries'
   if (/gift|residue|charity/.test(id) && id !== 'ultimate-fallback') return 'gifts'

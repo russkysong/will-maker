@@ -1,7 +1,7 @@
 import type { PackId } from '../packs/schema'
 import { DC_LAWS } from './dcLaws'
 
-/** Compact wiki-style statute / doctrine map for Will Maker (state packs; VA and D.C. statutes loaded). */
+/** Compact wiki-style statute / doctrine map for Will Maker (US packs first). */
 
 export type LawFamily = 'statute' | 'upc' | 'doctrine' | 'practice'
 
@@ -10,7 +10,7 @@ export interface LawMapEntry {
   cite: string
   title: string
   family: LawFamily
-  packs: Array<PackId | 'upc-core' | 'all'>
+  packs: Array<PackId | 'all'>
   summary: string
   when: string
   href?: string
@@ -53,7 +53,7 @@ export const LAW_MAP: LawMapEntry[] = [
     cite: 'UPC § 2-502',
     title: 'Execution; witnesses',
     family: 'upc',
-    packs: ['upc-core', 'all'],
+    packs: ['us-upc-core'],
     summary: 'Model attested-will formalities; two witnesses is the usual floor in adopting states.',
     when: 'Closing / formalities',
   },
@@ -62,7 +62,7 @@ export const LAW_MAP: LawMapEntry[] = [
     cite: 'UPC § 2-504',
     title: 'Self-proved will',
     family: 'upc',
-    packs: ['upc-core', 'all'],
+    packs: ['us-upc-core'],
     summary: 'One-step (simultaneous) and two-step self-proving forms used as the national form-bank baseline.',
     when: 'Closing / probate proof',
   },
@@ -98,7 +98,7 @@ export const LAW_MAP: LawMapEntry[] = [
     cite: 'Pretermitted / omitted child',
     title: 'After-born & after-adopted',
     family: 'doctrine',
-    packs: ['all'],
+    packs: ['us-va', 'us-upc-core'],
     summary: 'Children born or adopted after execution may take a statutory share unless the will shows intentional omission or after-born language.',
     when: 'Family / residue drafting',
   },

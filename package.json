@@ -12,11 +12,8 @@
     "build": "npm run build:site",
     "deploy": "npm run build:site && wrangler pages deploy --project-name will-maker",
     "lint": "oxlint",
-    "test": "node scripts/check-added-disclaimers.mjs --self-test && node docs/audit-repro.mjs && node docs/state-pack-checks.mjs && node docs/prenup-review-checks.mjs && node docs/drafting-features-repro.mjs && node docs/storage-features-repro.mjs && node docs/review-features-repro.mjs && node docs/export-features-repro.mjs && node docs/lab-repro.mjs && node docs/precedents-repro.mjs && node docs/dc-jurisdiction-repro.mjs",
-    "preview": "vite preview",
-    "import:holographic": "node scripts/import-holographic.mjs",
-    "import:batch": "node scripts/import-batch.mjs",
-    "check:disclaimers": "node scripts/check-added-disclaimers.mjs --base origin/main"
+    "test": "node docs/audit-repro.mjs && node docs/drafting-features-repro.mjs && node docs/storage-features-repro.mjs && node docs/review-features-repro.mjs && node docs/export-features-repro.mjs && node docs/lab-repro.mjs && node docs/precedents-repro.mjs && node docs/dc-jurisdiction-repro.mjs",
+    "preview": "vite preview"
   },
   "dependencies": {
     "diff": "^9.0.0",

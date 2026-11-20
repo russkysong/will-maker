@@ -1,7 +1,6 @@
 import type { WillOptions } from '../packs/schema'
 
-/** block / incomplete come from core drafting checks; the rest from pack-driven checks (jurisdiction.ts). */
-export type ValidationLevel = 'block' | 'incomplete' | 'warn-strong' | 'warn'
+export type ValidationLevel = 'block' | 'incomplete'
 
 export interface ValidationIssue {
   id: string
@@ -84,7 +83,7 @@ export function validateWillOptions(opts: WillOptions): ValidationIssue[] {
         id: 'trust-underspecified',
         level: 'block',
         message:
-          'Minor property path “trust” is not a supported trust workflow — trust provisions must be completed before treating this as ready.',
+          'Minor property path “trust” is not a supported trust workflow — attorney-completed trust provisions are required before treating this as ready.',
       })
     } else if (opts.propertyPath === 'none') {
       issues.push({
@@ -205,9 +204,4 @@ export function validateWillOptions(opts: WillOptions): ValidationIssue[] {
 
 export function hasBlockingIssues(issues: ValidationIssue[]): boolean {
   return issues.some((i) => i.level === 'block')
-}
-
-/** Unresolved = must be resolved before relying on the draft (warnings are listed separately). */
-export function isUnresolved(i: ValidationIssue): boolean {
-  return i.level === 'block' || i.level === 'incomplete'
 }

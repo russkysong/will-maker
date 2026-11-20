@@ -18,14 +18,14 @@ assert.ok(!hand.some(f => /witness-language|witness-count-thin|spa-missing/.test
 assert.ok(hand.some(f => f.id === 'holograph-handwriting'))
 assert.ok(hand.some(f => f.id === 'holograph-original'))
 assert.ok(hand.some(f => f.id === 'unverified-signatures'))
-const unknown = api.runDetector(text, 'us-dc', undefined, { executionType: 'unsure' })
+const unknown = api.runDetector(text, 'us-upc-core', undefined, { executionType: 'unsure' })
 assert.ok(unknown.some(f => f.id === 'execution-type'))
 assert.ok(!unknown.some(f => /witness-language|spa-missing/.test(f.id)))
 for (const f of typed) if (f.evidence) assert.equal(text.slice(f.evidence.start, f.evidence.end), f.evidence.text)
 const child = typed.find(f => f.id === 'children-def')
 assert.equal(child.evidence.start, text.indexOf('To my children'))
 assert.ok(!typed.find(f => f.id === 'spa-missing').evidence)
-assert.ok(!api.runDetector(text, 'us-dc').some(f => /Virginia|64\.2-|Va\. Code/.test(JSON.stringify(f))))
+assert.ok(!api.runDetector(text, 'us-upc-core').some(f => /Virginia|64\.2-|Va\. Code/.test(JSON.stringify(f))))
 for (const file of [new File(['%PDF-1.7'], 'bad.pdf'), new File(['\0invalid'], 'bad.txt'), new File([new Uint8Array([0xff, 0xfe])], 'bad-utf8.txt'), new File(['bad'], 'bad.docx'), new File(['text'], 'bad.exe'), new File([''], 'empty.txt')]) {
   assert.equal((await api.extractTextFromFile(file)).ok, false, file.name)
 }

@@ -1,5 +1,4 @@
 import { getPack } from '../packs'
-import { effectiveWitnessCount, executionCiteText, spaCiteText } from '../engine/jurisdiction'
 import type { DetectorFinding, ExecutionType, PackId, WillOptions } from '../packs/schema'
 
 export type ExtractResult =
@@ -86,7 +85,7 @@ export function runDetector(
     executionType === 'typed'
       ? 'Confirm the signing sequence, required witness presence, and signatures against the original and signing record.'
       : 'Confirm the execution and proof requirements for this instrument type against the original and available records.',
-    executionCiteText(pack),
+    pack.cites.execution,
   )
   push(
     findings,
@@ -100,12 +99,12 @@ export function runDetector(
     'unverified-capacity',
     'verify',
     'Capacity / undue influence unverified',
-    'No checklist hit establishes testamentary capacity or freedom from undue influence. Keep contemporaneous notes of observations if those issues are live.',
+    'No checklist hit establishes testamentary capacity or freedom from undue influence. Use counsel observation and contemporaneous notes if those issues are live.',
   )
 
   if (packId === 'us-dc') {
     push(findings, 'dc-interested-witness', 'verify', 'Check whether an attesting witness receives a gift',
-      `Identify every attesting witness and compare against beneficiaries.${pack.witnesses.interestedWitnessRule ? ` ${pack.witnesses.interestedWitnessRule}` : ''}`,
+      'Identify every attesting witness and compare against beneficiaries. D.C. Code § 18-104 can void an interested witness’s gift, with limited exceptions; the witness remains competent. Adding a third witness does not itself preserve the gift.',
       'D.C. Code § 18-104')
     push(findings, 'dc-family-rights', 'verify', 'Confirm spouse and domestic-partner rights',
       'Confirm legal marriage or qualifying domestic-partner status and any agreement or election affecting the survivor’s statutory share. Do not infer status from the word “partner” or assume an omission clause waives those rights.',
@@ -123,7 +122,7 @@ export function runDetector(
       packId === 'us-va'
         ? 'Confirm the will is wholly in the testator’s handwriting and signed by the testator; identify at least two disinterested witnesses who can prove those facts.'
         : 'Confirm which handwriting, signature, and proof requirements apply in the governing jurisdiction, and identify people familiar with the testator’s handwriting.',
-      executionCiteText(pack))
+      pack.cites.execution)
     push(findings, 'holograph-original', 'verify', 'Locate and inspect the handwritten original',
       'Record where the original is kept. Check every page, signature, alteration, and any printed or typed additions against the transcription.')
   } else if (executionType === 'unsure') {
@@ -147,8 +146,8 @@ export function runDetector(
       'witness-language',
       'verify',
       'No witness / attestation wording in text',
-      `Pack ${pack.shortLabel} typically uses an attested will (≥ ${effectiveWitnessCount(pack)} witnesses${pack.witnesses.count === null ? ', shared core default' : ''}). Missing wording in extracted text is a verification task${pack.execution.attestationRequiredByStatute === false ? ` — ${pack.name} does not require an attestation form for a non-holographic will (${executionCiteText(pack)})` : ''}, and holographic wills follow a different proof path (${pack.name}: holographic ${pack.holographic.status}).`,
-      executionCiteText(pack),
+      `Pack ${pack.shortLabel} typically uses an attested will (≥ ${pack.witnessFloor} witnesses). Confirm witness signatures and execution details on the original instrument.${packId === 'us-dc' ? ' Handwriting alone does not dispense with D.C. witnesses.' : ' Holographic wills follow a separate proof path.'}`,
+      pack.cites.execution,
     )
   }
 
@@ -159,8 +158,8 @@ export function runDetector(
       'witness-count-thin',
       'verify',
       'Few “witness” word hits in text',
-      `Word-count heuristic only (not signature lines). Statutory floor for this pack is ${effectiveWitnessCount(pack)} witnesses${pack.witnesses.count === null ? ' (shared core default; state count not loaded)' : ''} — confirm signature blocks on the instrument.`,
-      executionCiteText(pack),
+      `Word-count heuristic only (not signature lines). Statutory floor is often ${pack.witnessFloor} witnesses — confirm signature blocks on the instrument.`,
+      pack.cites.execution,
     )
   }
 
@@ -170,7 +169,7 @@ export function runDetector(
       'holograph-mix',
       'clarify',
       'Holograph language mixed with witness formalities',
-      `Holographic and attested wills follow different proof paths. Clarify which execution theory applies. ${pack.name} holographic status (draft data): ${pack.holographic.status}.`,
+      'Holographic and attested wills follow different proof paths. Clarify which execution theory applies.',
     )
   }
 
@@ -180,14 +179,14 @@ export function runDetector(
       'For a D.C. paper will, apply §§ 20-312 and 20-324 for probate proof. Section 18-908 applies to electronic wills; a Virginia or UPC affidavit does not establish that procedure for this paper packet.',
       'D.C. Code §§ 20-312, 20-324; § 18-908')
   }
-  if (executionType === 'typed' && pack.selfProvingAffidavit.type !== 'none' && !hasSpa) {
+  if (executionType === 'typed' && pack.recommendsSpa && !hasSpa) {
     push(
       findings,
       'spa-missing',
       'add',
       'No self-proving affidavit wording detected',
-      'Shared core recommends a statutory self-proving affidavit (where the state has one) to ease probate proof. Absence from text is not the same as an invalid will.',
-      spaCiteText(pack),
+      'Pack recommends a statutory self-proving affidavit to ease probate proof. Absence from text is not the same as an invalid will.',
+      pack.cites.selfProving,
     )
   }
   if (packId !== 'us-dc' && executionType === 'typed' && hasSpa && /notary\s*$/im.test(t) && !/subscribed,\s*sworn/i.test(t) && !/before me/i.test(t)) {
@@ -197,24 +196,23 @@ export function runDetector(
       'update',
       'Self-proving block looks incomplete in text',
       'A bare “Notary” signature line is weaker than a statutory officer’s certificate (venue, appearances, subscribed/sworn acknowledgment).',
-      spaCiteText(pack),
+      pack.cites.selfProving,
     )
   }
-  const spaCheck = pack.selfProvingAffidavit.detectorCheck
   if (
     executionType === 'typed' &&
-    spaCheck &&
+    packId === 'us-va' &&
     hasSpa &&
-    !new RegExp(spaCheck.citePattern, 'i').test(t) &&
-    !new RegExp(spaCheck.substancePattern, 'i').test(t)
+    !/64\.2-452|64\.2-453/i.test(t) &&
+    !/sound and disposing mind/i.test(t)
   ) {
     push(
       findings,
-      `spa-${pack.code.toLowerCase()}-form`,
+      'spa-va-form',
       'update',
-      spaCheck.title,
-      spaCheck.detail,
-      spaCiteText(pack),
+      'SPA text may not track Virginia statutory form',
+      'Virginia self-proving affidavits should substantially follow Va. Code § 64.2-452 (or § 64.2-453). A statute cite alone is not enough; look for the officer certificate substance.',
+      pack.cites.selfProving,
     )
   }
 
@@ -272,7 +270,7 @@ export function runDetector(
         'no-contest-no-gift',
         'soften',
         'No-contest clause may lack deterrent gift cues',
-        'A disinherited contestant with nothing to lose has little incentive to respect an in terrorem clause. Consider a named nominal gift or rethink the clause.',
+        'A disinherited contestant with nothing to lose has little incentive to respect an in terrorem clause. Consider a named nominal gift or rethink the clause — counsel review required.',
       )
     }
     if (/\bany proceeding|any challenge whatsoever|in any manner\b/i.test(t)) {
@@ -313,7 +311,7 @@ export function runDetector(
       'suspect-condition',
       'soften',
       'Condition may be unenforceable or contested',
-      'Some marital/religious conditions are limited or void as against public policy.',
+      'Some marital/religious conditions are limited or void as against public policy. Flag for attorney review.',
     )
   }
 
@@ -334,7 +332,7 @@ export function runDetector(
         'add',
         'Current draft expects SPA but pasted text has none',
         'Comparison mode: align the uploaded will with the draft’s self-proving setting.',
-        spaCiteText(pack),
+        pack.cites.selfProving,
       )
     }
     if (executionType === 'typed' && draft.witnessCount === 3 && !/\bwitness 3\b|\bthird witness\b/i.test(t)) {

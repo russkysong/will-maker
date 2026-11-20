@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { DetectorFinding, ExecutionType, PackId, ReviewState, WillOptions } from '../packs/schema'
 import { extractTextFromFile } from '../detector/runDetector'
-import { listPacks } from '../packs'
 import { MAX_TEXT_LENGTH } from '../detector/extractText'
 import { createReviewReport, reviewReportJson, reviewReportMarkdown } from '../detector/reviewReport'
 
@@ -67,7 +66,7 @@ export function DetectorPanel({ draft, state, onStateChange, onEditSection }: Pr
       <p className="lede-sm">Paste the will or import PDF, DOCX, text, Markdown, or HTML. Check extracted text before running the review.</p>
       <div className="detector-actions">
         <label>Review framework{' '}<select aria-label="Review framework" value={state.packId} onChange={e => update({ packId: e.target.value as PackId })}>
-          {listPacks().map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+          <option value="us-upc-core">General will · UPC structure</option><option value="us-va">Virginia</option><option value="us-dc">Washington, D.C.</option>
         </select></label>
         <label>Execution type{' '}<select aria-label="Execution type" value={state.executionType} onChange={e => update({ executionType: e.target.value as ExecutionType })}>
           <option value="unsure">Unsure — inspect original</option><option value="typed">Typed / attested</option><option value="holographic">Handwritten / holographic</option>

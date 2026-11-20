@@ -6,23 +6,20 @@ import { DraftingLab } from './components/DraftingLab'
 import { AnswerSummary } from './components/AnswerSummary'
 import { DRAFT_SECTIONS } from './components/draftSections'
 import { buildPrintDocument, renderSigningGuideHtml, renderWillHtml } from './engine/renderWill'
-import { hasBlockingIssues, isUnresolved } from './engine/validateOptions'
-import { allDraftIssues, executionCiteText } from './engine/jurisdiction'
+import { hasBlockingIssues, validateWillOptions } from './engine/validateOptions'
 import { Wizard } from './components/Wizard'
 import { DetectorPanel } from './components/DetectorPanel'
 import { AgentInstructionsPanel } from './components/AgentInstructionsPanel'
 import { LawWikiPanel } from './components/LawWikiPanel'
-import { PrenupPanel } from './components/PrenupPanel'
-import { ReviewPanel } from './components/ReviewPanel'
 import type { LibraryClause } from './packs/schema'
 import { getPack } from './packs'
 import './App.css'
 
-type Tab = 'draft' | 'detector' | 'signing' | 'agent' | 'wiki' | 'library' | 'lab' | 'prenup' | 'review'
+type Tab = 'draft' | 'detector' | 'signing' | 'agent' | 'wiki' | 'library' | 'lab'
 
 function initialTab(): Tab {
   const h = location.hash.replace('#', '')
-  if (h === 'wiki' || h === 'detector' || h === 'signing' || h === 'agent' || h === 'draft' || h === 'library' || h === 'lab' || h === 'prenup' || h === 'review') return h
+  if (h === 'wiki' || h === 'detector' || h === 'signing' || h === 'agent' || h === 'draft' || h === 'library' || h === 'lab') return h
   return 'draft'
 }
 
@@ -40,13 +37,6 @@ function HtmlFrame({ html, title }: { html: string; title: string }) {
         .sig-line{margin:1.1rem 0}
         .warn-inline{color:#9a3412;font-size:.9rem}
         .validation-banner{border:1px solid #b45309;background:#fffbeb;padding:.75rem 1rem;margin-bottom:1rem;font-size:.9rem}
-        .state-pack-status.draft{border:2px solid #b91c1c;background:#fef2f2;color:#7f1d1d;padding:.6rem .9rem;margin-bottom:1rem;font-size:.9rem}
-        .state-pack-status.approved{border:1px solid #15803d;background:#f0fdf4;padding:.4rem .8rem;font-size:.85rem}
-        .state-pack-status.approved-open{border:2px solid #b45309;background:#fffbeb;color:#78350f;padding:.6rem .9rem;margin-bottom:1rem;font-size:.85rem}
-        .pack-notices{border:1px solid #d1d5db;background:#f9fafb;padding:.6rem .9rem;margin-bottom:1rem;font-size:.85rem}
-        .holographic-path{border:1px solid #9a3412;background:#fff7ed;padding:.6rem .9rem;margin-bottom:1rem;font-size:.9rem}
-        .holographic-path.blocked{border:2px solid #b91c1c;background:#fef2f2}
-        .todo{color:#9a3412}
       </style></head><body>${html}</body></html>`}
     />
   )
@@ -146,7 +136,7 @@ export default function App() {
     setOptions({ ...options, customClauses: [...(options.customClauses || []), { id: crypto.randomUUID(), title: clause.title, text: clause.text }] })
   }
   async function wordExport() {
-    const currentIssues = allDraftIssues(options).filter(isUnresolved)
+    const currentIssues = validateWillOptions(options)
     if (currentIssues.length && !window.confirm(`Export with ${currentIssues.length} unresolved items listed?`)) return
     setExporting(true); setError('')
     try { downloadFile(await exportWillDocx(options), `${safeFilename(options.testatorFullName || 'will')}.docx`) }
@@ -168,15 +158,15 @@ export default function App() {
 
   const previewHtml = useMemo(() => renderWillHtml(options), [options])
   const guideHtml = useMemo(() => renderSigningGuideHtml(options), [options])
-  const issues = useMemo(() => allDraftIssues(options).filter(isUnresolved), [options])
+  const issues = useMemo(() => validateWillOptions(options), [options])
   const pack = getPack(options.packId)
 
   function printExport(includeGuide: boolean) {
-    const nextIssues = allDraftIssues(options).filter(isUnresolved)
+    const nextIssues = validateWillOptions(options)
     if (hasBlockingIssues(nextIssues) || nextIssues.length) {
       const summary = nextIssues.map((i) => `• [${i.level}] ${i.message}`).join('\n')
       const ok = window.confirm(
-        `This export is a working draft with unresolved issues:\n\n${summary}\n\nContinue to print a marked working draft?`,
+        `This document has unresolved issues:\n\n${summary}\n\nContinue to print with these issues listed?`,
       )
       if (!ok) return
     }
@@ -243,12 +233,6 @@ export default function App() {
             <button type="button" aria-current={tab === 'agent' ? 'page' : undefined} className={tab === 'agent' ? 'active' : ''} onClick={() => setTab('agent')}>
               AI instructions
             </button>
-            <button type="button" aria-current={tab === 'prenup' ? 'page' : undefined} className={tab === 'prenup' ? 'active' : ''} onClick={() => setTab('prenup')}>
-              Prenup
-            </button>
-            <button type="button" aria-current={tab === 'review' ? 'page' : undefined} className={tab === 'review' ? 'active' : ''} onClick={() => setTab('review')}>
-              Document review
-            </button>
           </nav>
         </div>
       </header>
@@ -272,7 +256,7 @@ export default function App() {
       }} />
       {tab !== 'draft' && tab !== 'lab' ? <p className="matter-status">
         Framework ·{' '}
-        <strong>{pack.shortLabel}</strong> ({executionCiteText(pack)}).
+        <strong>{pack.shortLabel}</strong> ({pack.cites.execution}).
         {tab === 'signing' && issues.length ? (
           <>
             {' '}
@@ -285,8 +269,8 @@ export default function App() {
         <div className="split">
           <section className="panel preview-wrap">
             <div className="preview-toolbar">
-              <p className="preview-meta" title={executionCiteText(pack)}>
-                <strong>{pack.shortLabel}</strong>
+              <p className="preview-meta" title={pack.cites.execution}>
+                <strong>{options.packId === 'us-upc-core' ? 'General' : pack.shortLabel}</strong>
                 {issues.length ? <span> · {issues.length} issues</span> : null}
               </p>
               <div className="toolbar-actions">
@@ -352,18 +336,6 @@ export default function App() {
           <button type="button" className="btn" onClick={() => printExport(true)}>
             Print draft + signing guide
           </button>
-        </div>
-      ) : null}
-
-      {tab === 'prenup' ? (
-        <div className="single">
-          <PrenupPanel />
-        </div>
-      ) : null}
-
-      {tab === 'review' ? (
-        <div className="single">
-          <ReviewPanel />
         </div>
       ) : null}
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { getPack, listPacks } from '../packs'
+import { getPack } from '../packs'
 import type { LibraryClause, PackId } from '../packs/schema'
 
 interface Props {
@@ -45,7 +45,7 @@ export function ClauseLibrary({ clauses, packId, onChange, onInsert }: Props) {
         <label className="field"><span>Clause text</span><textarea required rows={8} maxLength={20000} value={form.text} onChange={(e) => setForm({ ...form, text: e.target.value })} /></label>
         <label className="field"><span>Source / reference</span><input value={form.source} onChange={(e) => setForm({ ...form, source: e.target.value })} /></label>
         <label className="field"><span>Version</span><input required maxLength={100} value={form.version} onChange={(e) => setForm({ ...form, version: e.target.value })} /></label>
-        <label className="field"><span>Framework</span><select value={form.packId} onChange={(e) => setForm({ ...form, packId: e.target.value as LibraryClause['packId'] })}><option value="general">General reusable clause</option>{listPacks().map((p) => <option key={p.id} value={p.id}>{p.name} only</option>)}</select></label>
+        <label className="field"><span>Framework</span><select value={form.packId} onChange={(e) => setForm({ ...form, packId: e.target.value as LibraryClause['packId'] })}><option value="general">General reusable clause</option><option value="us-upc-core">General · UPC structure</option><option value="us-va">Virginia only</option><option value="us-dc">Washington, D.C. only</option></select></label>
         <div className="toolbar-actions"><button className="btn" type="submit">Save clause</button>{editingId ? <button type="button" className="btn ghost" onClick={() => { setEditingId(null); setForm(blank) }}>Cancel edit</button> : null}</div>
       </form>
     </div>

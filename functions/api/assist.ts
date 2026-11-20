@@ -1,11 +1,7 @@
 /**
  * POST /api/assist — optional Workers AI clause assist.
- * Disabled unless ASSIST_ENABLED is flipped and access controls exist.
- * Kept after the Agent panel's Run assist button was removed (PR #20): it stays off, and existing state-pack checks import parseAssistBody.
+ * Disabled for the attorney-review pilot unless ASSIST_ENABLED is flipped and access controls exist.
  */
-
-import { STATE_CODES } from '../../src/packs/schema'
-import type { PackId } from '../../src/packs/schema'
 
 interface AiBinding {
   run(
@@ -21,10 +17,6 @@ interface Env {
   AI?: AiBinding
 }
 
-function isAssistPackId(v: unknown): v is PackId {
-  return typeof v === 'string' && (STATE_CODES as readonly string[]).some((c) => `us-${c.toLowerCase()}` === v)
-}
-
 /** Pilot default: refuse hosted inference (use BYO-AI instructions instead). */
 export const ASSIST_ENABLED = false
 
@@ -33,14 +25,13 @@ const MAX_BODY_BYTES = 12_000
 
 const SYSTEM = `You are Will Maker's optional clause assistant (Cloudflare Workers AI).
 Draft professional American will language.
-Jurisdiction: the state pack named in the request (51 jurisdiction packs: all 50 states + DC, each with its open items flagged; statutory self-proving text is supplied only for Virginia). Never present state statutory text you were not given; mark it TODO.
-For us-dc, use D.C. Code § 18-103 for paper execution; §§ 20-312 and 20-324 for probate proof. Section 18-908 self-proof applies to electronic wills, not the paper packet. Never attach a Virginia or model-UPC affidavit to a D.C. paper will.
+Use the supplied Pack. Default: us-upc-core (General). Apply Virginia law only for us-va. For us-dc, use D.C. Code § 18-103 for paper execution; §§ 20-312 and 20-324 for probate proof. Section 18-908 self-proof applies to electronic wills, not the paper packet. Never attach a Virginia or UPC affidavit to a D.C. paper will.
 Rules:
 - Never invent a bare "Notary" line as a complete self-proving affidavit; if asked for SPA, outline that the statutory officer certificate (venue, appearances, subscribed/sworn) must come from the pack engine / statute.
 - Keep guardian of the person separate from UTMA/trust/conservator property paths.
 - No-contest clauses need an expressly named recipient for any nominal gift — never an unidentified class.
 - Output plain draft text only (no markdown fences unless useful headings).
-- Do not append disclaimers or review banners.`
+- Do not append disclaimers or attorney-review banners.`
 
 function corsHeaders(): HeadersInit {
   return {
@@ -63,7 +54,7 @@ export async function onRequestOptions(): Promise<Response> {
 
 /** Parse and validate assist JSON body. Exported so tests can cover the enabled path without flipping the pilot flag. */
 export function parseAssistBody(raw: string):
-  | { ok: true; brief: string; packId: PackId | null; kind: string }
+  | { ok: true; brief: string; packId: 'us-va' | 'us-dc' | 'us-upc-core'; kind: string }
   | { ok: false; status: number; error: string } {
   if (raw.length > MAX_BODY_BYTES) {
     return { ok: false, status: 413, error: `Request body max ${MAX_BODY_BYTES} bytes` }
@@ -91,15 +82,15 @@ export function parseAssistBody(raw: string):
     return { ok: false, status: 400, error: `brief max ${MAX_BRIEF} characters` }
   }
 
-  const packId = isAssistPackId(body.packId) ? body.packId : null
+  const packId = body.packId === 'us-upc-core' ? 'us-upc-core' : body.packId === 'us-va' ? 'us-va' : body.packId === 'us-dc' ? 'us-dc' : null
   if (body.packId !== undefined && packId === null) {
-    return { ok: false, status: 400, error: 'packId must be a state pack id such as us-va or us-dc' }
+    return { ok: false, status: 400, error: 'packId must be us-va, us-dc, or us-upc-core' }
   }
 
   const kind = typeof body.kind === 'string' && body.kind.trim() ? body.kind.trim() : 'clause'
   if (kind.length > 40) return { ok: false, status: 400, error: 'kind too long' }
 
-  return { ok: true, brief, packId, kind }
+  return { ok: true, brief, packId: packId ?? 'us-upc-core', kind }
 }
 
 /** Internal entry used by Pages and by tests (`enabled` override). */
@@ -114,7 +105,7 @@ export async function handleAssistPost(
     return json(
       {
         error:
-          'Hosted Workers AI assist is disabled. Copy BYO-AI instructions from the Agent tab instead.',
+          'Hosted Workers AI assist is disabled for the attorney-review pilot. Copy BYO-AI instructions from the Agent tab instead.',
       },
       503,
     )
@@ -135,7 +126,7 @@ export async function handleAssistPost(
     )
   }
 
-  const user = `Pack: ${parsed.packId ?? 'unspecified (ask which state governs)'}. Kind: ${parsed.kind}.\nLawyer brief:\n${parsed.brief}`
+  const user = `Pack: ${parsed.packId}. Kind: ${parsed.kind}.\nLawyer brief:\n${parsed.brief}`
 
   try {
     const result = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {

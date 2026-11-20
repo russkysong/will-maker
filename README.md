@@ -1,23 +1,21 @@
 # Will Maker
 
-Lawyer-first will drafter for **all 50 U.S. states + DC**: one shared, UPC-aligned will core plus one data pack per jurisdiction. Deterministic drafting, a text checklist (Detector), and optional BYO-AI instructions. **Not** a complete estate-plan product.
+Lawyer-first will drafter for **Virginia** and **D.C.**, plus a general will built on the Uniform Probate Code model. Deterministic drafting, a text checklist (Detector), and optional BYO-AI instructions. **Not** a complete estate-plan product.
 
-Virginia is the first **full** pack and the pilot reference fixture.
+Virginia is the pilot reference pack ([`docs/pilot/SUPPORTED-SCOPE-VA.md`](docs/pilot/SUPPORTED-SCOPE-VA.md)). New jurisdictions wait for pilot evidence.
 
-## Status of state data
-
-| Pack | Status |
-|------|--------|
-| Batch 1: CA, TX, FL, NY, PA, IL, OH, GA, NC, MI, VA · Batch 2: AZ, WA, MA, TN, IN, MO, MD, WI, CO, MN · Batch 3: NJ, KY, SC, AL, LA, OR, OK, CT, UT, NV · Batch 4: IA, AR, KS, MS, NM, NE, ID, WV, HI, NH · Batch 5: ME, MT, RI, DE, SD, ND, AK, DC, VT, WY (all 51 packs) | **Researched packs** (Researchy batch-01 to batch-05, 2026-10-08; VA hand-built from the pilot with batch-01 fixes; Head's statute corrections applied). **Each still has open items**: the wizard, document and signing guide show "N open research items" with the list. Statutory SPA form text is loaded only for VA. |
-
-Each pack with open research items (`todos`) gets an amber notice listing them in the wizard, the rendered will and the signing guide.
+| Pack | Content |
+|------|---------|
+| `us-va` | Virginia: attestation, Va. Code § 64.2-452 self-proving affidavit, signing steps |
+| `us-dc` | D.C.: paper attestation, signing guide, 75 statute-library entries |
+| `us-upc-core` | General will on UPC §§ 2-502 / 2-504 (model code, not a state's enacted text) |
 
 ## Run locally
 
 ```bash
 npm install
 npm run dev          # app at http://127.0.0.1:5173/app/
-npm test             # audit, state-pack/holographic, prenup/review, drafting, storage, review/import, export, lab, precedent and D.C. checks
+npm test             # audit, drafting, storage, review/import, export, lab, precedent and D.C. checks
 npm run lint
 npm run build:app
 ```
@@ -28,33 +26,23 @@ Hosted Workers AI assist is **disabled** (`functions/api/assist.ts`). Use the Ag
 
 | Path | Role |
 |------|------|
-| `src/core/upcCore.ts` | Shared will core (UPC §§ 2-502 / 2-504 base): default witness count, attestation text, model self-proving form, ceremony steps, explanations |
-| `src/packs/schema.ts` | `StatePack` type, `StateCode` / `PackId`, `WillOptions` |
-| `src/packs/us-va.ts` | Virginia pack (pilot content + batch-01 fixes) |
-| `src/packs/states.ts` | Other 49 states + DC: stub → research overrides → batch-01 data → review status |
-| `src/packs/data/batch-0N.generated.ts` | Generated from `docs/research/will-state-packs/batch-0N.json` by `scripts/import-batch.mjs` (`npm run import:batch`) |
-| `src/packs/data/batch-0N-unverified.ts` | Researchy's "Unverified / gaps" list from `batch-0N.md`, per state (kept as todos) |
-| `src/packs/review.ts` | The owner's rulings that closed specific open items |
-| `src/packs/data/holographic.generated.ts` | Generated from `docs/research/holographic-wills-50-state-2026-10-08.csv` by `scripts/import-holographic.mjs` |
-| `src/packs/validatePack.ts` | Runtime schema check for every pack |
+| `src/packs/schema.ts` | `JurisdictionPack` type, `PackId`, `WillOptions` |
+| `src/packs/us-va.ts` | Virginia pack (pilot content) |
+| `src/packs/us-dc.ts` | D.C. pack |
+| `src/packs/us-upc-core.ts` | General will on the UPC model |
 | `src/engine/renderWill.ts` | Pack-driven renderer (attestation, oath slot, affidavit wording, draft marker) |
-| `src/engine/jurisdiction.ts` | Pack-driven checks: open items, scope notices, witness floor, holographic rules |
+| `src/engine/validateOptions.ts` | Missing-input and consistency checks |
 | `src/detector/` | Text checklist |
 | `shared/agent-instructions.txt` | BYO-AI prompt |
 | `fixtures/` | Reference matters |
 
-Schema reference: [`docs/STATE-PACK-SCHEMA.md`](docs/STATE-PACK-SCHEMA.md). Supported scope: [`docs/SUPPORTED-SCOPE.md`](docs/SUPPORTED-SCOPE.md).
+## Handwritten (holographic) wills
 
-## Holographic (handwritten) wills — hard rules
-
-- **Block** where handwritten wills are not valid; **always block in Florida**; block in **New York / Maryland** unless the military/mariner conditions are met.
-- **Strong warning** when a will could be valid only through another state's recognition rule.
-- **Warning** in states that recognize them, with date, typed-text, signature and probate-proof checks.
-- **Warning on every draft** that handwritten additions to a typed will can become valid amendments.
+The Detector treats handwritten wills as their own execution type: for Virginia it checks that the will is wholly handwritten and signed and that two disinterested witnesses can prove it; for D.C. it flags that handwriting does not replace the two attesting witnesses required by D.C. Code § 18-103.
 
 ## Workflows
 
-- **Draft:** Pick the domicile state pack (all 50 states + DC). Jump between eight question sections or use the answer summary. Optional provisions cover debts, mortgages, personal property, funeral wishes, executor powers, and custom articles. The nonprobate inventory stays outside the will.
+- **Draft:** Pick Virginia, D.C. or the general UPC will. Jump between eight question sections or use the answer summary. Optional provisions cover debts, mortgages, personal property, funeral wishes, executor powers, and custom articles. The nonprobate inventory stays outside the will.
 - **Project:** Autosave recovery, named matters and reusable matter templates live in this browser. Download a `.will-maker.json` project to back up or move the answers, review and clause library. Imports are validated before replacement; storage failures and conflicting tabs are visible. Browser storage is unencrypted and can be cleared by the browser, so keep project backups.
 - **Export:** Print / PDF and Word use the same document renderer. Print with the signing guide using `+ Guide`.
 - **Review:** Import PDF, DOCX, TXT, Markdown or HTML, correct the extracted text, then run. Choose typed, holographic or unsure independently of the framework. Findings link to source excerpts where available; compare baseline/current wording and export reports as Markdown or JSON.
@@ -73,7 +61,7 @@ D.C. explanations, statute-library entries and source notes: [`docs/DC-JURISDICT
 
 | Doc / path | Purpose |
 |------------|---------|
-| [`docs/SUPPORTED-SCOPE.md`](docs/SUPPORTED-SCOPE.md) | Product scope + VA pilot section |
+| [`docs/pilot/SUPPORTED-SCOPE-VA.md`](docs/pilot/SUPPORTED-SCOPE-VA.md) | Virginia pilot scope |
 | [`docs/pilot/PROTOCOL.md`](docs/pilot/PROTOCOL.md) | Two-week lawyer session plan |
 | [`docs/pilot/SESSION-WORKSHEET.md`](docs/pilot/SESSION-WORKSHEET.md) | Per-participant notes |
 | [`docs/pilot/SCOPE-SHEET.md`](docs/pilot/SCOPE-SHEET.md) | Manual 12-prompt scope sheet |
@@ -83,6 +71,7 @@ D.C. explanations, statute-library entries and source notes: [`docs/DC-JURISDICT
 | [`docs/pilot/OWNER-ACTIONS.md`](docs/pilot/OWNER-ACTIONS.md) | Usability pilot preparation and recruitment steps |
 | [`fixtures/va-simple-nuclear/`](fixtures/va-simple-nuclear/) | Synthetic VA reference matter; working draft |
 | [`fixtures/homemade-thin/`](fixtures/homemade-thin/) | Synthetic letter-style will for Detector (p.236 pattern) |
+| [`fixtures/dc-simple-family/`](fixtures/dc-simple-family/) | D.C. reference matter |
 
 Pilot status (2026-10-03): GPT-6 Astra's AI review is complete; development and usability sessions use synthetic examples.
 

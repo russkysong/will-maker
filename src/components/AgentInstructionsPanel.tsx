@@ -6,7 +6,7 @@ export function AgentInstructionsPanel() {
   async function copyInstructions() {
     try {
       await navigator.clipboard.writeText(WILL_MAKER_AGENT_INSTRUCTIONS)
-      setStatus('Copied. Paste into ChatGPT Project / Custom GPT instructions, or Cursor rules.')
+      setStatus('Copied. Paste into ChatGPT Project / Custom GPT instructions, Claude Project, or Cursor rules.')
     } catch {
       setStatus('Clipboard blocked — select the block below and copy manually.')
     }
@@ -18,7 +18,7 @@ export function AgentInstructionsPanel() {
         <div className="step">
           <span className="sn">1</span>
           <p>
-            <b>Open your AI</b> — ChatGPT custom GPT / Project, or Cursor chat. Same instructions work
+            <b>Open your AI</b> — ChatGPT custom GPT / Project, Claude Project, or Cursor chat. Same instructions work
             across tools.
           </p>
         </div>
@@ -36,7 +36,7 @@ export function AgentInstructionsPanel() {
           </p>
         </div>
         <p className="ways-tie">
-          Copy the whole block. It includes the article stack, shared-core + state-pack closing rules, contest hygiene, and review checklist
+          Copy the whole block. It includes the article stack, VA/UPC closing rules, contest hygiene, and review checklist
           your agent needs.
         </p>
       </div>
@@ -57,6 +57,8 @@ export function AgentInstructionsPanel() {
           {WILL_MAKER_AGENT_INSTRUCTIONS}
         </pre>
       </div>
+
+
     </div>
   )
 }
