@@ -1,6 +1,6 @@
 /**
  * POST /api/assist — optional Workers AI clause assist.
- * Disabled for the attorney-review pilot unless ASSIST_ENABLED is flipped and access controls exist.
+ * Disabled unless ASSIST_ENABLED is flipped and access controls exist.
  */
 
 interface AiBinding {
@@ -105,7 +105,7 @@ export async function handleAssistPost(
     return json(
       {
         error:
-          'Hosted Workers AI assist is disabled for the attorney-review pilot. Copy BYO-AI instructions from the Agent tab instead.',
+          'Hosted Workers AI assist is disabled. Copy BYO-AI instructions from the Agent tab instead.',
       },
       503,
     )

@@ -311,7 +311,7 @@ export function runDetector(
       'suspect-condition',
       'soften',
       'Condition may be unenforceable or contested',
-      'Some marital/religious conditions are limited or void as against public policy. Flag for attorney review.',
+      'Some marital/religious conditions are limited or void as against public policy. Check whether this condition is enforceable before relying on it.',
     )
   }
 
