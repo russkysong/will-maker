@@ -24,6 +24,8 @@ for (const name of ['index.html', 'assets', 'favicon.svg', 'icons.svg', 'agent-i
 
 // Landing at site root
 cpSync(join(landing, 'index.html'), join(dist, 'index.html'))
+cpSync(join(landing, '404.html'), join(dist, '404.html'))
+cpSync(join(landing, 'og.png'), join(dist, 'og.png'))
 cpSync(join(landing, 'copy.js'), join(dist, 'copy.js'))
 cpSync(join(landing, '_headers'), join(dist, '_headers'))
 cpSync(join(landing, 'map.js'), join(dist, 'map.js'))
