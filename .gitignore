@@ -33,3 +33,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local agent workspace (not for public clones)
+/AGENTS.md
