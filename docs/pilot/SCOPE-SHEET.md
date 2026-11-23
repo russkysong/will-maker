@@ -1,6 +1,6 @@
 # Manual scope sheet — pilot
 
-For lawyer sessions. Each prompt allows **unknown**. Details only when needed.  
+For pilot sessions. Each prompt allows **unknown**. Details only when needed.  
 
 Matter label: _________________ Date: _________ Completed by: _________________
 

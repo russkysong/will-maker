@@ -1,7 +1,7 @@
-# Lawyer pilot protocol — Virginia will workflow
+# Usability pilot protocol — Virginia will workflow
 
 **Window (suggested):** October 3–16, 2026 (adjust to calendars)
-**Decision under test:** Does the prototype drafting/review workflow save attorney/staff time without losing instructions or concealing unsupported decisions?
+**Decision under test:** Does the prototype drafting/review workflow save participant time without losing instructions or concealing unsupported decisions?
 **Deferred (this pilot):** recognition subsystem, hosted AI, lifetime-document products. *(2026-10-08: "new jurisdictions" removed — product scope is all 50 states + DC via state packs; see `../SUPPORTED-SCOPE.md`. The pilot itself still uses the Virginia fixture.)*
 
 ## Usability pilot scope

@@ -1,6 +1,6 @@
 # Manual print / PDF checklist
 
-Application-flow checks (blob URL + confirm) already exist. **Complete this once on the pilot machine before lawyer sessions** using the native print dialog and a saved PDF.
+Application-flow checks (blob URL + confirm) already exist. **Complete this once on the pilot machine before pilot sessions** using the native print dialog and a saved PDF.
 
 Date: **2026-10-02** OS / browser: **macOS (darwin 27) / Chromium 148 headless + Vite app (Cursor browser)** Matter: `va-simple-nuclear` Baseline: **`af84acf`**
 

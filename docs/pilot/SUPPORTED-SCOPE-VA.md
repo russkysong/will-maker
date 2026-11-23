@@ -21,7 +21,7 @@
 
 `fixtures/va-simple-nuclear/` — married Virginia domiciliary, two adult children, equal secondary residue, no minors, no no-contest, SPA included.
 
-The fixture is a synthetic, **unreviewed working draft** for development and usability testing. No formal attorney-signature gate applies to these sessions. Legal review is a future milestone before actual client reliance or attorney-approved claims; the table describes implemented behavior, not legal approval.
+The fixture is a synthetic **working draft** for development and usability testing. The table describes implemented behavior.
 
 ## Manual scope sheet (session use)
 

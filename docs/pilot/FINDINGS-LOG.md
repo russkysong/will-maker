@@ -30,7 +30,7 @@ Record every review, print, and session outcome here. Do not invent participant 
 | Date | Decision (go / pivot / stop / wait) | Basis (cite paired data or qualitative only) |
 |------|-------------------------------------|-----------------------------------------------|
 | 2026-10-02 | **wait — gates incomplete** | Historical pilot decision; formal signature gate removed on 2026-10-03. Recruitment remains outstanding. Recognition / new states remain deferred. |
-| 2026-10-03 | **continue development / synthetic usability preparation** | Owner removed the formal attorney-signature gate. Use unreviewed working drafts; retain AI review findings and arrange participants. Legal review remains a future milestone before client reliance or attorney-approved claims. |
+| 2026-10-03 | **continue development / synthetic usability preparation** | Owner removed the formal attorney-signature gate. Use working drafts; retain AI review findings and arrange participants. |
 | 2026-10-07 | **enhance from textbook examples** | Dukeminier 8th: p.236 homemade will → Detector sample; Brown p.50/142 + ceremony pp.242–245 → gap memo. Shipped page-count signature line + tighter signing-guide steps. Deferred Children’s Trust / debts / TPP articles (`TEXTBOOK-EXAMPLES-GAP.md`). |
 
 ## Explicit non-actions
