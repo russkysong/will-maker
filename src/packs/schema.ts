@@ -108,7 +108,7 @@ export interface LibraryClause {
   text: string
   source: string
   version: string
-  packId: PackId | 'general'
+  packId: PackId | 'general' | 'services' | 'nda' | 'saas' | 'license' | 'oneway' | 'prenup'
   updatedAt: string
 }
 

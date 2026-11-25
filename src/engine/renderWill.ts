@@ -200,19 +200,33 @@ ${giftNote}
   return html
 }
 
-function attestationBlock(opts: WillOptions): string {
-  const t = nameOrBlank(opts.testatorFullName, '[TESTATOR]')
-  const date = opts.executionDate.trim() || '____________'
-  const lines = Array.from({ length: opts.witnessCount }, (_, i) => {
+function witnessLines(opts: WillOptions, detailed: boolean): string {
+  return Array.from({ length: opts.witnessCount }, (_, i) => {
+    const identity = detailed
+      ? `<p>_______________________________</p>
+<p>Print name: _______________________________</p>
+<p>Address: _______________________________</p>`
+      : `<p>_______________________________ &nbsp;&nbsp; residing at _______________________________</p>`
     return `<div class="sig-line">
-<p>_______________________________ &nbsp;&nbsp; residing at _______________________________</p>
+${identity}
 <p class="muted">Witness ${i + 1}</p>
 </div>`
   }).join('\n')
+}
+
+function attestationBlock(opts: WillOptions): string {
+  const t = nameOrBlank(opts.testatorFullName, '[TESTATOR]')
+  const date = opts.executionDate.trim() || '____________'
+  if (opts.packId === 'us-dc') {
+    return `<h2 class="closing">Attestation</h2>
+<p>Each of the undersigned witnesses states: (a) ${esc(t)}, the Testator, signed this instrument in our presence on ${esc(date)} and declared it to be the Testator’s Will; (b) the Testator signed it willingly as a free and voluntary act and asked us to attest and subscribe it as witnesses; (c) at the Testator’s request, in the Testator’s presence, and in the presence of each other, we attested this Will and subscribed our names below as witnesses; (d) each of us was present when the Testator signed and when each other witness signed; (e) to the best of our knowledge, the Testator was then at least eighteen (18) years old, of sound mind, acting willingly, and under no constraint or undue influence; and (f) each of us is at least eighteen (18) years old and is a disinterested witness. We make this attestation so that this Will may be admitted to probate upon the recital of these facts of due execution.</p>
+${witnessLines(opts, true)}
+${opts.interestedWitnessWarning ? '<p class="muted">[Use disinterested witnesses. D.C. Code § 18-104 can void a gift to an attesting witness, subject to limited exceptions; adding a third witness does not itself preserve that gift.]</p>' : ''}`
+  }
   return `<h2 class="closing">Attestation</h2>
 <p>The foregoing instrument was signed, published, and declared by ${t} as ${t.includes('[') ? 'his/her' : 'the Testator’s'} Last Will and Testament in our presence on ${esc(date)}, and we, at the Testator’s request, in the Testator’s presence, and in the presence of each other, have signed our names as witnesses. Each of us declares that, in our opinion, the Testator is of sound mind and under no constraint or undue influence.</p>
-${lines}
-${opts.interestedWitnessWarning ? (opts.packId === 'us-dc' ? '<p class="muted">[Use disinterested witnesses. D.C. Code § 18-104 can void a gift to an attesting witness, subject to limited exceptions; adding a third witness does not itself preserve that gift.]</p>' : opts.packId === 'us-va' ? '<p class="muted">[Practice preference: use disinterested witnesses. Va. Code § 64.2-405 addresses interested-witness competence; it is not a universal three-witness statutory cure.]</p>' : '<p class="muted">[Use disinterested witnesses; apply the selected state’s interested-witness rules.]</p>') : ''}`
+${witnessLines(opts, false)}
+${opts.interestedWitnessWarning ? (opts.packId === 'us-va' ? '<p class="muted">[Practice preference: use disinterested witnesses. Va. Code § 64.2-405 addresses interested-witness competence; it is not a universal three-witness statutory cure.]</p>' : '<p class="muted">[Use disinterested witnesses; apply the selected state’s interested-witness rules.]</p>') : ''}`
 }
 
 function vaSelfProving(opts: WillOptions): string {
@@ -239,7 +253,7 @@ CITY/COUNTY OF ____________________</p>
 function upcSelfProving(opts: WillOptions): string {
   const t = nameOrBlank(opts.testatorFullName, '[TESTATOR]')
   return `<h2 class="closing">Self-Proving Affidavit</h2>
-<p class="muted">UPC § 2-504–style combined form (model / training baseline — not an approved state jurisdiction). Swap in local statutory text for the governing state.</p>
+<p class="muted">UPC § 2-504–style combined form (model). Swap in local statutory text for the governing state.</p>
 <p>I, ${t}, the testator, sign my name to this instrument this ______ day of ____________________, 20____, and being first duly sworn, do hereby declare to the undersigned authority that I sign and execute this instrument as my will and that I sign it willingly (or willingly direct another to sign for me), that I execute it as my free and voluntary act for the purposes therein expressed, and that I am 18 years of age or older, of sound mind, and under no constraint or undue influence.</p>
 <div class="sig-line"><p>_______________________________</p><p class="muted">Testator</p></div>
 <p>We, the witnesses, sign our names to this instrument, being first duly sworn, and do hereby declare to the undersigned authority that the testator signs and executes this instrument as the testator’s will and that the testator signs it willingly (or willingly directs another to sign), and that each of us, in the presence and hearing of the testator, hereby signs this will as witness to the testator’s signing, and that to the best of our knowledge the testator is 18 years of age or older, of sound mind, and under no constraint or undue influence.</p>
@@ -297,8 +311,8 @@ ${opts.charityFallbackName.trim() ? `<p>If all named residue takers fail, I give
 
   return `<article class="will-doc" data-pack="${esc(pack.id)}">
 ${validationBanner(opts)}
-<p class="will-kicker">${esc(pack.label)} · ${esc(pack.cites.execution)}</p>
 <h1>Last Will and Testament<br/>of<br/>${t}</h1>
+<p class="will-kicker">${esc(pack.label)} · <span class="nowrap">${esc(pack.cites.execution)}</span></p>
 <p>I, ${t}, of ${place ? esc(place) : '[city / county], [state]'}, being of sound mind, make this instrument as my Last Will and Testament${opts.revokePriorWills ? ' and revoke all prior wills and codicils' : ''}.</p>
 
 ${familyArticle(opts)}
@@ -352,11 +366,13 @@ export function buildPrintDocument(opts: WillOptions, includeGuide: boolean): st
 <meta charset="utf-8"/>
 <title>Will draft — ${titleName}</title>
 <style>
-  body { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color: #1a1a1a; line-height: 1.45; max-width: 720px; margin: 2rem auto; padding: 0 1.25rem; }
+  body { font-family: "Libre Caslon Text", Georgia, serif; color: #1a1a1a; line-height: 1.45; max-width: 720px; margin: 2rem auto; padding: 0 1.25rem; }
   h1 { text-align: center; font-size: 1.45rem; font-weight: 600; }
   h2 { font-size: 1.05rem; margin-top: 1.4rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
   h2.closing { margin-top: 2rem; }
   .will-kicker, .muted { color: #555; font-size: 0.85rem; }
+  .will-kicker { text-align: center; margin: -0.5rem 0 1.5rem; }
+  .nowrap { white-space: nowrap; }
   .sig-line { margin: 1.25rem 0; }
   .warn-inline { color: #9a3412; font-size: 0.9rem; }
   .validation-banner { border: 1px solid #b45309; background: #fffbeb; padding: 0.75rem 1rem; margin-bottom: 1.25rem; font-size: 0.9rem; }

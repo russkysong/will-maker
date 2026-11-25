@@ -1,0 +1,20 @@
+{
+  "providerName": "North Studio",
+  "clientName": "Harbor Clinic",
+  "effectiveDate": "2026-11-24",
+  "servicesDescription": "Draft the clinic intake notes.",
+  "feeMode": "fixed",
+  "fixedFee": 1500,
+  "hourlyRate": 0,
+  "paymentDays": 15,
+  "termMode": "dated",
+  "endDate": "2027-03-01",
+  "confidentialityMonths": 24,
+  "ipMode": "client_owns",
+  "liabilityMode": "stated_amount",
+  "liabilityCapAmount": 5000,
+  "terminationNoticeDays": 30,
+  "governingLaw": "New York",
+  "chosenCourts": "New York County",
+  "customClauses": []
+}

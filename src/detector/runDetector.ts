@@ -140,6 +140,22 @@ export function runDetector(
     )
   }
 
+  const dcDueExecution =
+    /\bin our presence\b/i.test(t) &&
+    /\bsound mind\b/i.test(t) &&
+    /\bdisinterested witness\b/i.test(t) &&
+    /\bdue execution\b/i.test(t)
+  if (packId === 'us-dc' && executionType === 'typed' && /\b(witness|attestation)\b/i.test(t) && !dcDueExecution) {
+    push(
+      findings,
+      'dc-due-execution',
+      'update',
+      'D.C. attestation does not recite due execution',
+      'State that the testator signed in the witnesses’ presence, was of sound mind and acting freely, and that the witnesses are disinterested. That recital is what a D.C. paper attestation uses for probate proof. It is not a statutory form, and it is not a self-proving affidavit.',
+      'D.C. Code §§ 18-103, 20-312',
+    )
+  }
+
   if (executionType === 'typed' && !/\b(witness|attesting|attestation)\b/i.test(t)) {
     push(
       findings,
@@ -350,8 +366,8 @@ export function runDetector(
   for (const finding of findings) {
     finding.section = findingSection(finding.id)
     const pattern = evidencePatterns[finding.id]
-    const match = pattern?.exec(text)
-    if (match) finding.evidence = { start: match.index, end: match.index + match[0].length, text: match[0] }
+    const match = pattern ? text.match(pattern) : null
+    if (match?.index != null) finding.evidence = { start: match.index, end: match.index + match[0].length, text: match[0] }
   }
   findings.sort((a, b) => order.indexOf(a.severity) - order.indexOf(b.severity))
   return findings

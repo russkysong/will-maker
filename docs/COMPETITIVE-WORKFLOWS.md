@@ -42,3 +42,17 @@ General remains the default. No new jurisdictions, recognition subsystem, cloud 
 Browser checks covered clause save/insert, section focus, answer summary, recovery after reload, version review and source excerpts, typed/holographic switching, desktop/mobile layout, conflicting-tab recovery, native PDF + DOCX selection and Word download in the production build. The downloaded DOCX was checked for valid XML and expected document/issue content. Word structure and text order were checked programmatically; native Microsoft Word pagination was not inspected.
 
 Compatible dependency security updates removed the high-severity development-tool advisory. npm still reports three moderate entries on the same `mammoth → argparse → sprintf-js` command-line dependency chain. The browser extraction bundle does not include that CLI path; no forced downgrade to an obsolete Mammoth release was applied.
+
+## 2026 open-source comparison
+
+Public product pages and repositories, read November 2026. This is a method comparison. It does not copy their clause text, prompts, or legal conclusions.
+
+| Reference | What it adds beyond the October set | Decision here |
+| --- | --- | --- |
+| [docassemble](https://docassemble.org/) | Conditional interviews assembled into DOCX/PDF | Kept. The services agreement is another interview on the same renderer, not a docassemble server. |
+| [Mike](https://github.com/open-legal-products/mike) (AGPL-3.0) | Tabular multi-document review, contract playbooks, Word add-in, tracked-change edits | Deferred. One local checklist is enough for a single short agreement. No Mike code or prompts were copied. |
+| [OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (MIT) | Corpus annotation, citation graph, agent API | Deferred. Review stays a single-document checklist with text offsets. |
+| [Accord Project Cicero](https://docs.accordproject.org/) (Apache-2.0) | Data-bound templates that parse and execute | Used the idea of answers driving one text. No template archive text and no execution engine. |
+| [Docxodus / Python-Redlines](https://redlines.opensource.legal/) (MIT) | Native Word tracked changes from two DOCX files | Deferred. Version comparison remains a word diff in the review report. |
+
+The applied slice is one general professional services agreement: interview, deterministic draft, checklist, library tag, and the existing print/Word path. Wills, Virginia, D.C., and the recognition subsystem are unchanged. Clause wording is original.

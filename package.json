@@ -12,7 +12,7 @@
     "build": "npm run build:site",
     "deploy": "npm run build:site && wrangler pages deploy --project-name will-maker",
     "lint": "oxlint",
-    "test": "node docs/audit-repro.mjs && node docs/drafting-features-repro.mjs && node docs/storage-features-repro.mjs && node docs/review-features-repro.mjs && node docs/export-features-repro.mjs && node docs/lab-repro.mjs && node docs/precedents-repro.mjs && node docs/dc-jurisdiction-repro.mjs",
+    "test": "node docs/audit-repro.mjs && node docs/drafting-features-repro.mjs && node docs/storage-features-repro.mjs && node docs/review-features-repro.mjs && node docs/export-features-repro.mjs && node docs/lab-repro.mjs && node docs/precedents-repro.mjs && node docs/dc-jurisdiction-repro.mjs && node docs/contract-features-repro.mjs && node docs/common-paper-harness-repro.mjs && node docs/ardley-will-quality-repro.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

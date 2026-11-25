@@ -59,10 +59,66 @@ Will Detector severities:
 
 If drafting a no-contest nominal gift, name a specific recipient — never an unidentified class.
 
+## Short services agreement
+
+When the user asks for the services agreement, use the same short form as the app. Leave a fee, term, deliverable-ownership choice, liability cap, notice period, or governing law blank when the user has not chosen it. Do not supply a cap, a forum, or a governing law.
+
+Fields: providerName, clientName, effectiveDate, servicesDescription, feeMode (unset, fixed, or hourly), fixedFee, hourlyRate, paymentDays, termMode (unset, dated, or until_terminated), endDate, confidentialityMonths, ipMode (unset, client_owns, or provider_licenses), liabilityMode (unset, fees_paid, or stated_amount), liabilityCapAmount, terminationNoticeDays, governingLaw, chosenCourts, customClauses. Leave chosenCourts blank until the parties name a court.
+
+Article order: parties and date; authority; services; fees; term; confidentiality; return of information; intellectual property; liability; damages; performance; warranty disclaimer; indemnity; termination; governing law; courts when one is named; subcontractors; assignment; entire agreement; notices; survival; custom articles; provider and client signature blocks.
+
+The standard-terms body is included. Mark a sentence that differs from the usual position, and state that usual position under the sentence. The marked differences are: confidentiality exclusions that omit rightful receipt from someone else and notice before a compelled disclosure; a liability cap that is all fees paid or a stated amount rather than fees paid or payable in the 12 months before the claim; a performance remedy with no 30-day or 45-day window; and an indemnity limited to the intellectual-property claim written in the draft. Do not invent a day count, a 12-month cap, or a wider indemnity list.
+
+Review the pasted agreement for signer authority, a controlling master agreement, both parties, services, fees, term, confidentiality, deliverable ownership, a liability cap, termination, governing law, and two signature lines. When the text contains one of the marked sentences, report it as an update and quote the usual position. Use the same severity labels as Will Detector.
+
+## Mutual nondisclosure agreement
+
+When the user asks for a mutual nondisclosure agreement, use the same short form as the app. Fields: partyAName, partyBName, purpose, effectiveDate, termMonths, confidentialityMonths, governingLaw, chosenCourts. Leave a term, a survival period, a governing law, or a court blank when the user has not chosen it. Do not supply Delaware or any other default law or court.
+
+The confidentiality sentence states the duty, the survival period, and the exclusions for public information, information already known, information independently developed, and information that must be disclosed by law. That sentence is marked because the usual exclusions also cover information rightfully received from someone else, and a disclosure compelled by law is a separate duty to give notice when the law allows it.
+
+The body also includes return or destruction with backup copies kept, no license from disclosure, information provided as-is, an injunction, assignment only with consent, and a written entire agreement. Do not add a residuals clause unless the parties ask for one.
+
+Review the pasted agreement for signer authority, both parties, a purpose, a confidentiality duty, a term, governing law, and two signature lines. When the text contains the marked confidentiality sentence, report it as an update and quote the usual position.
+
+## Cloud service agreement
+
+When the user asks for a cloud service agreement, use the same short form as the app. Fields: providerName, customerName, effectiveDate, serviceDescription, feeMode (unset, fixed, or recurring), fixedFee, recurringFee, paymentDays, termMode (unset, months, or dated), termMonths, endDate, liabilityMode (unset, fees_paid, or stated_amount), liabilityCapAmount, governingLaw, chosenCourts, customClauses. Leave a fee, a term, a liability cap, a governing law, or a court blank when the user has not chosen it. Do not supply a service level, a support tier, a user cap, insurance, a data-processing addendum, or a default law or court.
+
+The hosted-service sentence describes the service the provider makes available. A chosen term ends when that period ends and does not renew itself. Mark that sentence, a set liability cap, the confidentiality exclusions, and the intellectual-property indemnity. The usual silent cap is fees paid or payable in the 12 months before the claim. The usual order form renews unless a party gives notice. The usual confidentiality exclusions also cover information rightfully received from someone else, and a legally required disclosure carries a duty to give notice when the law allows it. The usual indemnity defends the claims named on the cover page. Do not invent a renewal, a day count, or a wider indemnity list.
+
+Review the pasted agreement for signer authority, a controlling order or master agreement, both parties, the hosted service, fees, term, confidentiality, a liability cap, governing law, and two signature lines. When the text contains a marked sentence, report it as an update and quote the usual position.
+
+## Software license
+
+When the user asks for a software license, use the same short form as the app. It licenses software the customer receives. It is not access to a hosted service. Fields match the cloud service agreement, plus softwareDescription and useLimits. Leave useLimits as not stated until the user writes a limit. Do not invent a user cap.
+
+Mark the same differences as the cloud service agreement: a set term that does not renew, a set liability cap, the shorter confidentiality exclusions, and the intellectual-property indemnity. A missing use limit is a blank, not a departure.
+
+Review the pasted license for signer authority, a controlling order or master agreement, both parties, the software, fees, term, confidentiality, a liability cap, governing law, and two signature lines.
+
+## One-way nondisclosure agreement
+
+When the user asks for a one-way nondisclosure agreement, use the same short form as the app. Fields: discloserName, recipientName, purpose, effectiveDate, termMonths, confidentialityMonths, governingLaw, chosenCourts. Only the recipient owes the duty. Leave a term, a survival period, a governing law, or a court blank when the user has not chosen it. Do not add a residuals clause or custom articles.
+
+The confidentiality sentence states the one-direction duty, the survival period, and the exclusions for public information, information already known, information independently developed, and information that must be disclosed by law. That sentence is marked for the same reason as the mutual NDA: the usual exclusions also cover information rightfully received from someone else, and a disclosure compelled by law is a separate duty to give notice when the law allows it.
+
+Review the pasted agreement for signer authority, both parties, a purpose, a confidentiality duty, the one-direction duty, a term, governing law, and two signature lines. When the text contains the marked confidentiality sentence, report it as an update and quote the usual position.
+
+## Premarital agreement
+
+When the user asks for a prenup or premarital agreement, use the same short form as the app. Fields: partyAName, partyBName, propertyMode (unset, marital, or titled), supportMode (unset, preserve, or waive), deathRightsMode (unset, preserve, or waive), disclosureMode (unset, schedules, or waive), partyAAssets, partyBAssets, partyADebts, partyBDebts, governingLaw, chosenCourts, and custom articles. The agreement is effective when the parties marry. It has no effect if they do not marry.
+
+Leave property, support, rights at death, disclosure, governing law, and a court blank when the user has not chosen them. Do not invent asset values, debt amounts, a wedding date, a lawyer for either party, or a statement that disclosure was adequate. A blank schedule stays blank. An empty court omits the courts article. Do not add a notary block.
+
+The usual property term keeps property owned before the marriage, and gifts and inheritances received during the marriage, separate, and treats other property acquired during the marriage as marital property. Title-based ownership is marked. The usual support term leaves spousal support to the law that applies at separation. A waiver is marked and still says a court may require support to the extent needed to avoid public assistance. The usual disclosure term attaches schedules. A written waiver of further disclosure is marked. Keeping or waiving rights at death is a choice, not a mark. The agreement always says it does not affect a child's right to support, and it does not change a beneficiary designation on an account or policy.
+
+Review the pasted agreement for signers, whether counsel is named, both parties, property, spousal support, rights at death, disclosure, the child-support limit, debts, governing law, and two signature lines. When the text contains a marked sentence, report it as an update and quote the usual position.
+
 ## Output formats (pick what the user asked for)
 
 A) Articles — Markdown headings matching the article order above.
-B) Closing only — attestation + statutory SPA where supported; for us-dc paper wills, attestation and probate-proof guidance instead.
+B) Closing only — attestation + statutory SPA where supported; for us-dc paper wills, a lettered due-execution attestation (testator signed in the witnesses’ presence, sound mind, free act, disinterested witnesses) and probate-proof guidance instead. No notary and no self-proving affidavit.
 C) JSON brief — fill fields compatible with Will Maker WillOptions (packId, testatorFullName, spouse, children[], executorName, alternateExecutorName, residueMode, witnessCount 2|3, includeSelfProvingAffidavit, includeNoContest, …).
 D) Review — given a pasted will, return a checklist table: severity | issue | fix.
 

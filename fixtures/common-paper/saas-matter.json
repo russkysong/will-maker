@@ -1,0 +1,18 @@
+{
+  "providerName": "North Studio",
+  "customerName": "Harbor Clinic",
+  "effectiveDate": "2026-11-24",
+  "serviceDescription": "Hosted clinic scheduling for Harbor Clinic staff.",
+  "feeMode": "recurring",
+  "fixedFee": 0,
+  "recurringFee": 1500,
+  "paymentDays": 15,
+  "termMode": "months",
+  "termMonths": 12,
+  "endDate": "",
+  "liabilityMode": "stated_amount",
+  "liabilityCapAmount": 5000,
+  "governingLaw": "New York",
+  "chosenCourts": "New York County",
+  "customClauses": []
+}

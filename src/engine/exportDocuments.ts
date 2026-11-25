@@ -1,3 +1,13 @@
+import type { LicenseOptions, SaasOptions } from '../contracts/commercial'
+import { renderLicenseHtml, renderSaasHtml } from '../contracts/commercial'
+import type { NdaOptions } from '../contracts/nda'
+import { renderNdaHtml } from '../contracts/nda'
+import type { OneWayOptions } from '../contracts/oneway'
+import { renderOneWayHtml } from '../contracts/oneway'
+import type { PrenupOptions } from '../contracts/prenup'
+import { renderPrenupHtml } from '../contracts/prenup'
+import type { ServicesOptions } from '../contracts/schema'
+import { renderServicesHtml } from '../contracts/renderServices'
 import type { WillOptions } from '../packs/schema'
 import { renderSigningGuideHtml, renderWillHtml } from './renderWill'
 
@@ -39,9 +49,9 @@ export function htmlToDocumentBlocks(html: string): DocumentBlock[] {
   return blocks
 }
 
-export async function exportWillDocx(opts: WillOptions, includeGuide = false): Promise<Blob> {
+async function paragraphsFromHtml(html: string, newPage = false) {
   const { AlignmentType, Document, HeadingLevel, Packer, Paragraph, TextRun } = await import('docx')
-  const paragraphs = (html: string, newPage = false) => htmlToDocumentBlocks(html).map((block, index) => {
+  const paragraphs = htmlToDocumentBlocks(html).map((block, index) => {
     const title = block.kind === 'h1'
     const heading = title || block.kind === 'h2'
     const signature = /^_{5}/.test(block.text)
@@ -62,18 +72,75 @@ export async function exportWillDocx(opts: WillOptions, includeGuide = false): P
       })),
     })
   })
+  return { AlignmentType, Document, HeadingLevel, Packer, Paragraph, TextRun, paragraphs }
+}
+
+function pageSection(children: Awaited<ReturnType<typeof paragraphsFromHtml>>['paragraphs']) {
+  return {
+    properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } } },
+    children,
+  }
+}
+
+export async function exportWillDocx(opts: WillOptions, includeGuide = false): Promise<Blob> {
+  const { Document, Packer, paragraphs } = await paragraphsFromHtml(renderWillHtml(opts))
+  const guide = includeGuide ? (await paragraphsFromHtml(renderSigningGuideHtml(opts), true)).paragraphs : []
   const document = new Document({
     title: `Last Will and Testament — ${opts.testatorFullName.trim() || 'untitled'}`,
     styles: { default: { document: { run: { font: 'Georgia', size: 24 } } } },
-    sections: [{
-      properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } } },
-      children: [
-        ...paragraphs(renderWillHtml(opts)),
-        ...(includeGuide ? paragraphs(renderSigningGuideHtml(opts), true) : []),
-      ],
-    }],
+    sections: [pageSection([...paragraphs, ...guide])],
   })
   return Packer.toBlob(document)
+}
+
+export async function exportNdaDocx(opts: NdaOptions): Promise<Blob> {
+  const { Document, Packer, paragraphs } = await paragraphsFromHtml(renderNdaHtml(opts))
+  const document = new Document({
+    title: `Mutual Nondisclosure Agreement — ${opts.partyAName.trim() || opts.partyBName.trim() || 'untitled'}`,
+    styles: { default: { document: { run: { font: 'Georgia', size: 24 } } } },
+    sections: [pageSection(paragraphs)],
+  })
+  return Packer.toBlob(document)
+}
+
+export async function exportServicesDocx(opts: ServicesOptions): Promise<Blob> {
+  const { Document, Packer, paragraphs } = await paragraphsFromHtml(renderServicesHtml(opts))
+  const document = new Document({
+    title: `Professional Services Agreement — ${opts.providerName.trim() || opts.clientName.trim() || 'untitled'}`,
+    styles: { default: { document: { run: { font: 'Georgia', size: 24 } } } },
+    sections: [pageSection(paragraphs)],
+  })
+  return Packer.toBlob(document)
+}
+
+async function exportAgreementDocx(html: string, title: string): Promise<Blob> {
+  const { Document, Packer, paragraphs } = await paragraphsFromHtml(html)
+  const document = new Document({
+    title,
+    styles: { default: { document: { run: { font: 'Georgia', size: 24 } } } },
+    sections: [pageSection(paragraphs)],
+  })
+  return Packer.toBlob(document)
+}
+
+export function exportSaasDocx(opts: SaasOptions): Promise<Blob> {
+  const name = opts.providerName.trim() || opts.customerName.trim() || 'untitled'
+  return exportAgreementDocx(renderSaasHtml(opts), `Cloud Service Agreement — ${name}`)
+}
+
+export function exportLicenseDocx(opts: LicenseOptions): Promise<Blob> {
+  const name = opts.providerName.trim() || opts.customerName.trim() || 'untitled'
+  return exportAgreementDocx(renderLicenseHtml(opts), `Software License — ${name}`)
+}
+
+export function exportOneWayDocx(opts: OneWayOptions): Promise<Blob> {
+  const name = opts.discloserName.trim() || opts.recipientName.trim() || 'untitled'
+  return exportAgreementDocx(renderOneWayHtml(opts), `One-way Nondisclosure Agreement — ${name}`)
+}
+
+export function exportPrenupDocx(opts: PrenupOptions): Promise<Blob> {
+  const name = opts.partyAName.trim() || opts.partyBName.trim() || 'untitled'
+  return exportAgreementDocx(renderPrenupHtml(opts), `Premarital Agreement — ${name}`)
 }
 
 export function safeFilename(name: string): string {

@@ -3,7 +3,7 @@
  * Run: node fixtures/dc-ardley-family/generate-professional-wills.mjs
  */
 import { writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   AlignmentType,
@@ -155,6 +155,10 @@ function optsBeforeForWitness(n) {
   return n === 1 ? 720 : 480
 }
 
+export function createMikeArdleyDocument() {
+  return mikeWill()
+}
+
 function mikeWill() {
   const children = [
     titleLine('LAST WILL AND TESTAMENT'),
@@ -301,6 +305,9 @@ function mikeWill() {
   })
 }
 
-const willBuf = await Packer.toBuffer(mikeWill())
-writeFileSync(join(root, 'Mike-Ardley-will.docx'), willBuf)
-console.log('Wrote', join(root, 'Mike-Ardley-will.docx'), `(${willBuf.length} bytes)`)
+const invokedDirectly = resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)
+if (invokedDirectly) {
+  const willBuf = await Packer.toBuffer(createMikeArdleyDocument())
+  writeFileSync(join(root, 'Mike-Ardley-will.docx'), willBuf)
+  console.log('Wrote', join(root, 'Mike-Ardley-will.docx'), `(${willBuf.length} bytes)`)
+}

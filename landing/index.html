@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Will Maker — lawyer-first wills + law map</title>
+  <title>Contract Drafter — lawyer-first wills + law map</title>
   <meta name="description" content="Draft American wills with firm-grade closings, a checklist Will Detector, a compact statute wiki, and DualDraft-style agent instructions for your own AI.">
   <link rel="canonical" href="https://will-maker.pages.dev/">
-  <meta property="og:title" content="Will Maker">
+  <meta property="og:title" content="Contract Drafter">
   <meta property="og:description" content="Lawyer-first will drafting, Detector, statute wiki, and BYO-AI agent instructions. General will structure with optional state-specific packs.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://will-maker.pages.dev/">
   <meta property="og:image" content="https://will-maker.pages.dev/og.png">
-  <meta property="og:image:alt" content="Will Maker">
+  <meta property="og:image:alt" content="Contract Drafter">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://will-maker.pages.dev/og.png">
-  <meta name="twitter:image:alt" content="Will Maker">
+  <meta name="twitter:image:alt" content="Contract Drafter">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2328584c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' fill='%23ffffff' text-anchor='middle'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2328584c'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round' d='M11 8.5h7.2L22 12.2V23.5H11z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.7' stroke-linejoin='round' d='M18 8.7V12.4H21.8'/%3E%3Cpath stroke='%23fff' stroke-width='1.7' stroke-linecap='round' d='M14 18h5'/%3E%3C/svg%3E">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -76,8 +76,8 @@
       width: 2rem; height: 2rem; border-radius: 0.45rem;
       background: var(--primary); color: #fff;
       display: grid; place-items: center;
-      font-family: Georgia, "Iowan Old Style", serif; font-size: 1.15rem; line-height: 1;
     }
+    .brand-sigil svg { width: 1.15rem; height: 1.15rem; display: block; }
     .brand-text strong { display: block; font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
     .brand-text span { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 500; }
     .nav { display: flex; flex-wrap: wrap; gap: 0.35rem 0.85rem; align-items: center; }
@@ -235,10 +235,10 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-lockup" href="/">
-        <span class="brand-sigil" aria-hidden="true">§</span>
+        <span class="brand-sigil" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M6 3.5h8.2L18 7.2V20.5H6z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M14 3.8V7.5h3.8"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M9 13.5h6"/></svg></span>
         <span class="brand-text">
-          <strong>Will Maker</strong>
-          <span>Contract-maker module</span>
+          <strong>Contract Drafter</strong>
+          <span>Draft and review</span>
         </span>
       </a>
       <nav class="nav" aria-label="Primary">
@@ -260,7 +260,7 @@
           firm-grade closings, a checklist Detector, a compact law wiki, and instructions you can paste into your own AI.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="/app/">Open Will Maker</a>
+          <a class="btn btn-primary" href="/app/">Open Contract Drafter</a>
           <a class="btn btn-ghost" href="#map">Browse law map</a>
         </div>
       </div>
@@ -297,7 +297,7 @@
     <section class="block" id="map">
       <h2>Law map</h2>
       <p class="sub">
-        A small wiki of the authorities Will Maker encodes today. Open the app’s Law map tab for search and filters;
+        A small wiki of the authorities Contract Drafter encodes today. Open the app’s Law map tab for search and filters;
         entries grow as packs expand (more states, then KR / RU).
       </p>
       <div class="wiki-map" id="landing-law-map">
@@ -317,16 +317,16 @@
       </div>
       <div class="skillcard">
         <div class="skillcard-bar">
-          <span class="skillcard-name">Will Maker · agent instructions</span>
+          <span class="skillcard-name">Contract Drafter · agent instructions</span>
           <button class="skillcard-copy" type="button" aria-controls="agent-instructions">Copy instructions</button>
         </div>
         <p class="copy-status" role="status" aria-live="polite"></p>
-        <pre id="agent-instructions" tabindex="0" aria-label="Will Maker agent instructions">Loading instructions…</pre>
+        <pre id="agent-instructions" tabindex="0" aria-label="Contract Drafter agent instructions">Loading instructions…</pre>
       </div>
     </section>
 
     <footer class="site-footer">
-      <p>Will Maker · future contract-maker toolkit · calm study UI</p>
+      <p>Contract Drafter · services agreement · cloud service agreement · software license · one-way NDA · premarital agreement</p>
       <p><a href="/app/">App</a> · <a href="https://www.russkysong.com">russkysong.com</a></p>
     </footer>
   </div>

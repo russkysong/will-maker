@@ -1,6 +1,6 @@
 # Will Maker
 
-Lawyer-first will drafter for **Virginia** and **D.C.**, plus a general will built on the Uniform Probate Code model, and a short professional services agreement. Deterministic drafting, a text checklist (Detector), and optional BYO-AI instructions. **Not** a complete estate-plan product.
+Lawyer-first will drafter for **Virginia** and **D.C.**, plus a general will built on the Uniform Probate Code model, a short professional services agreement, a cloud service agreement, a software license, a one-way nondisclosure agreement, and a premarital agreement. Deterministic drafting, a text checklist (Detector), and optional BYO-AI instructions. **Not** a complete estate-plan product.
 
 Virginia is the pilot reference pack ([`docs/pilot/SUPPORTED-SCOPE-VA.md`](docs/pilot/SUPPORTED-SCOPE-VA.md)). New jurisdictions wait for pilot evidence.
 
@@ -11,6 +11,8 @@ Virginia is the pilot reference pack ([`docs/pilot/SUPPORTED-SCOPE-VA.md`](docs/
 | `us-upc-core` | General will on UPC §§ 2-502 / 2-504 (model code, not a state's enacted text) |
 
 ## Run locally
+
+`npm install` and `npm run dev` are the Linux and Windows install as well as the macOS one.
 
 ```bash
 npm install
@@ -31,7 +33,7 @@ Hosted Workers AI assist is **disabled** (`functions/api/assist.ts`). Use the Ag
 | `src/packs/us-dc.ts` | D.C. pack |
 | `src/packs/us-upc-core.ts` | General will on the UPC model |
 | `src/engine/renderWill.ts` | Pack-driven renderer (attestation, oath slot, affidavit wording, draft marker) |
-| `src/contracts/` | Short services agreement: answers, renderer, validation, checklist |
+| `src/contracts/` | Services agreement, mutual NDA, cloud service agreement, software license, one-way NDA, and premarital agreement |
 | `src/engine/validateOptions.ts` | Missing-input and consistency checks |
 | `src/detector/` | Text checklist |
 | `shared/agent-instructions.txt` | BYO-AI prompt |
@@ -43,7 +45,7 @@ The Detector treats handwritten wills as their own execution type: for Virginia 
 
 ## Workflows
 
-- **Draft:** Pick Virginia, D.C. or the general UPC will, or switch to the short services agreement. Jump between question sections or use the answer summary. Will options cover debts, mortgages, personal property, funeral wishes, executor powers, and custom articles. The services agreement covers parties, services, fees, term, confidentiality, deliverable ownership, a liability cap, termination, and governing law. The nonprobate inventory stays outside the will.
+- **Draft:** Pick Virginia, D.C. or the general UPC will, or switch to the short services agreement, mutual NDA, cloud service agreement, software license, one-way NDA, or premarital agreement. Jump between question sections or use the answer summary. Will options cover debts, mortgages, personal property, funeral wishes, executor powers, and custom articles. The services agreement covers parties, services, fees, term, confidentiality, deliverable ownership, a liability cap, termination, and governing law. The cloud service agreement and software license cover the provider, the customer, the hosted service or the software the customer receives, fees, a term that ends when stated, confidentiality, a liability cap, and governing law. The one-way NDA covers the discloser, the recipient, the purpose, and a one-direction duty. The premarital agreement covers the two parties, property during the marriage, spousal support, rights at death, disclosure schedules, and governing law. The nonprobate inventory stays outside the will.
 - **Project:** Autosave recovery, named matters and reusable matter templates live in this browser. Download a `.will-maker.json` project to back up or move the answers, review and clause library. Imports are validated before replacement; storage failures and conflicting tabs are visible. Browser storage is unencrypted and can be cleared by the browser, so keep project backups.
 - **Export:** Print / PDF and Word use the same document renderer. Print with the signing guide using `+ Guide`.
 - **Review:** Import PDF, DOCX, TXT, Markdown or HTML, correct the extracted text, then run. Will review chooses typed, holographic or unsure independently of the framework. Services review uses the services checklist and hides those will controls. Findings link to source excerpts where available; compare baseline/current wording and export reports as Markdown or JSON.

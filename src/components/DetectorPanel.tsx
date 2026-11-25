@@ -1,11 +1,24 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type { LicenseOptions, SaasOptions } from '../contracts/commercial'
+import type { NdaOptions } from '../contracts/nda'
+import type { OneWayOptions } from '../contracts/oneway'
+import type { PrenupOptions } from '../contracts/prenup'
+import type { ServicesOptions } from '../contracts/schema'
 import type { DetectorFinding, ExecutionType, PackId, ReviewState, WillOptions } from '../packs/schema'
+import type { DocumentKind } from '../storage/workspace'
 import { extractTextFromFile } from '../detector/runDetector'
 import { MAX_TEXT_LENGTH } from '../detector/extractText'
 import { createReviewReport, reviewReportJson, reviewReportMarkdown } from '../detector/reviewReport'
 
 interface Props {
+  documentKind: DocumentKind
   draft: WillOptions
+  services: ServicesOptions
+  nda: NdaOptions
+  saas: SaasOptions
+  license: LicenseOptions
+  oneway: OneWayOptions
+  prenup: PrenupOptions
   state: ReviewState
   onStateChange: (state: ReviewState) => void
   onEditSection?: (section: string) => void
@@ -22,7 +35,16 @@ function download(content: string, filename: string, type: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-export function DetectorPanel({ draft, state, onStateChange, onEditSection }: Props) {
+const CONTRACT_LABEL: Record<Exclude<DocumentKind, 'will'>, string> = {
+  services: 'services agreement',
+  nda: 'nondisclosure agreement',
+  saas: 'cloud service agreement',
+  license: 'software license',
+  oneway: 'one-way nondisclosure agreement',
+  prenup: 'premarital agreement',
+}
+
+export function DetectorPanel({ documentKind, draft, services, nda, saas, license, oneway, prenup, state, onStateChange, onEditSection }: Props) {
   const [uploadError, setUploadError] = useState('')
   const [note, setNote] = useState('')
   const [pending, setPending] = useState<{ target: 'text' | 'baselineText'; text: string; name: string; note: string } | null>(null)
@@ -33,7 +55,10 @@ export function DetectorPanel({ draft, state, onStateChange, onEditSection }: Pr
   useEffect(() => { latest.current = state }, [state])
   const evidenceRef = useRef<HTMLElement>(null)
   const textTooLong = state.text.length > MAX_TEXT_LENGTH || state.baselineText.length > MAX_TEXT_LENGTH
-  const report = useMemo(() => state.hasRun && !textTooLong ? createReviewReport(state, draft) : null, [state, draft, textTooLong])
+  const contractReview = documentKind !== 'will'
+  const contractLabel = contractReview ? CONTRACT_LABEL[documentKind] : ''
+  const reviewFile = documentKind === 'will' ? 'will-review' : `${documentKind}-review`
+  const report = useMemo(() => state.hasRun && !textTooLong ? createReviewReport(state, draft, { documentKind, services, nda, saas, license, oneway, prenup }) : null, [state, draft, textTooLong, documentKind, services, nda, saas, license, oneway, prenup])
 
   function update(patch: Partial<ReviewState>) {
     revision.current++
@@ -62,18 +87,18 @@ export function DetectorPanel({ draft, state, onStateChange, onEditSection }: Pr
   const evidence = selected?.evidence
   return (
     <div className="detector">
-      <h2 className="workspace-title">Review a will</h2>
-      <p className="lede-sm">Paste the will or import PDF, DOCX, text, Markdown, or HTML. Check extracted text before running the review.</p>
-      <div className="detector-actions">
+      <h2 className="workspace-title">{contractReview ? `Review a ${contractLabel}` : 'Review a will'}</h2>
+      <p className="lede-sm">Paste the {contractReview ? 'agreement' : 'will'} or import PDF, DOCX, text, Markdown, or HTML. Check extracted text before running the review.</p>
+      {contractReview ? null : <div className="detector-actions">
         <label>Review framework{' '}<select aria-label="Review framework" value={state.packId} onChange={e => update({ packId: e.target.value as PackId })}>
           <option value="us-upc-core">General will · UPC structure</option><option value="us-va">Virginia</option><option value="us-dc">Washington, D.C.</option>
         </select></label>
         <label>Execution type{' '}<select aria-label="Execution type" value={state.executionType} onChange={e => update({ executionType: e.target.value as ExecutionType })}>
           <option value="unsure">Unsure — inspect original</option><option value="typed">Typed / attested</option><option value="holographic">Handwritten / holographic</option>
         </select></label>
-      </div>
+      </div>}
       <div className="detector-actions">
-        {(['text', 'baselineText'] as const).map(target => <label key={target} className="file-btn">{target === 'text' ? 'Import current will' : 'Import baseline'}<input type="file" accept=".pdf,.docx,.txt,.md,.html,.htm" onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void importFile(file, target) }} /></label>)}
+        {(['text', 'baselineText'] as const).map(target => <label key={target} className="file-btn">{target === 'text' ? (contractReview ? 'Import current agreement' : 'Import current will') : 'Import baseline'}<input type="file" accept=".pdf,.docx,.txt,.md,.html,.htm" onChange={e => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void importFile(file, target) }} /></label>)}
         <button type="button" className="btn" disabled={!state.text.trim() || loading || !!pending || textTooLong} onClick={() => { revision.current++; setSelected(null); onStateChange({ ...state, hasRun: true }) }}>Run review</button>
         <button type="button" className="btn ghost" onClick={() => { update({ text: '', sourceName: '' }); setUploadError(''); setNote('') }}>Clear current text</button>
       </div>
@@ -87,10 +112,10 @@ export function DetectorPanel({ draft, state, onStateChange, onEditSection }: Pr
         <button type="button" className="btn" disabled={!pending.text.trim() || pending.text.length > MAX_TEXT_LENGTH} onClick={() => { const accepted = pending; update({ [accepted.target]: accepted.text, ...(accepted.target === 'text' ? { sourceName: accepted.name } : {}) }); setNote(accepted.note) }}>Use corrected text</button>{' '}
         <button type="button" className="btn ghost" onClick={() => { revision.current++; setPending(null) }}>Cancel import</button>
       </div> : null}
-      <label className="check"><input type="checkbox" checked={state.compareDraft} onChange={e => update({ compareDraft: e.target.checked })} />Compare to current wizard draft (same matter only)</label>
+      <label className="check"><input type="checkbox" checked={state.compareDraft} onChange={e => update({ compareDraft: e.target.checked })} />Compare to current {contractReview ? 'agreement' : 'will'} draft (same matter only)</label>
       {note ? <p className="muted">{note}</p> : null}
-      <label htmlFor="review-current">Current will text{state.sourceName ? ` · ${state.sourceName}` : ''}</label>
-      <textarea id="review-current" className="detector-input" rows={12} aria-label="Will text to review" placeholder="Paste the will here…" value={state.text} onChange={e => { update({ text: e.target.value, sourceName: 'Pasted / edited text' }); setUploadError(''); setNote('') }} />
+      <label htmlFor="review-current">Current {contractReview ? 'agreement' : 'will'} text{state.sourceName ? ` · ${state.sourceName}` : ''}</label>
+      <textarea id="review-current" className="detector-input" rows={12} aria-label={contractReview ? 'Agreement text to review' : 'Will text to review'} placeholder={contractReview ? 'Paste the agreement here…' : 'Paste the will here…'} value={state.text} onChange={e => { update({ text: e.target.value, sourceName: 'Pasted / edited text' }); setUploadError(''); setNote('') }} />
       <details open={!!state.baselineText}>
         <summary>Compare with an earlier version</summary>
         <label htmlFor="review-baseline">Baseline text</label>
@@ -99,9 +124,9 @@ export function DetectorPanel({ draft, state, onStateChange, onEditSection }: Pr
         <button type="button" className="btn ghost" onClick={() => update({ baselineText: '' })}>Clear baseline</button>
       </details>
       {textTooLong ? <p className="assist-error" role="alert">Current or baseline text exceeds the 200,000 character limit. Shorten it before running.</p> : null}
-      {!state.text.trim() && !uploadError ? <div className="review-empty"><h3>Start with the will you have.</h3><p>Paste a transcription or import a document. Select its framework and execution type above.</p></div> : null}
+      {!state.text.trim() && !uploadError ? <div className="review-empty"><h3>Start with the {contractReview ? 'agreement' : 'will'} you have.</h3><p>{contractReview ? 'Paste a transcription or import a document.' : 'Paste a transcription or import a document. Select its framework and execution type above.'}</p></div> : null}
       {report ? <>
-        <div className="detector-actions"><button type="button" className="btn ghost" onClick={() => download(reviewReportMarkdown(report), 'will-review.md', 'text/markdown;charset=utf-8')}>Export review Markdown</button><button type="button" className="btn ghost" onClick={() => download(reviewReportJson(report), 'will-review.json', 'application/json')}>Export review JSON</button></div>
+        <div className="detector-actions"><button type="button" className="btn ghost" onClick={() => download(reviewReportMarkdown(report), `${reviewFile}.md`, 'text/markdown;charset=utf-8')}>Export review Markdown</button><button type="button" className="btn ghost" onClick={() => download(reviewReportJson(report), `${reviewFile}.json`, 'application/json')}>Export review JSON</button></div>
         {report.comparison ? <div className="muted-box">
           <h3>Version comparison</h3>
           <p>{report.comparison.changed.length} changed / new findings · {report.comparison.resolved.length} resolved · {report.comparison.remaining.length} remaining</p>

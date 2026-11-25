@@ -1,0 +1,19 @@
+{
+  "providerName": "North Studio",
+  "customerName": "Harbor Clinic",
+  "effectiveDate": "2026-11-24",
+  "softwareDescription": "Clinic intake software that Customer installs.",
+  "useLimits": "Customer's internal clinical staff.",
+  "feeMode": "fixed",
+  "fixedFee": 1500,
+  "recurringFee": 0,
+  "paymentDays": 15,
+  "termMode": "dated",
+  "termMonths": 0,
+  "endDate": "2027-03-01",
+  "liabilityMode": "stated_amount",
+  "liabilityCapAmount": 5000,
+  "governingLaw": "New York",
+  "chosenCourts": "New York County",
+  "customClauses": []
+}

@@ -1,0 +1,10 @@
+{
+  "partyAName": "North Studio",
+  "partyBName": "Harbor Clinic",
+  "purpose": "Evaluate a records-management project.",
+  "effectiveDate": "2026-11-24",
+  "termMonths": 12,
+  "confidentialityMonths": 24,
+  "governingLaw": "New York",
+  "chosenCourts": "New York County"
+}
