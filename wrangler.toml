@@ -10,7 +10,7 @@
 #
 # Privacy: assist requests relay brief text to Workers AI in flight; not stored.
 
-name = "will-maker"
+name = "contractdrafter"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-05-01"
 

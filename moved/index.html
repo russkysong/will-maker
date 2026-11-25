@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://contractdrafter.pages.dev/">
+<title>Contract Drafter has moved</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #e2e0d9; color: #1b1a17; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { width: min(34rem, calc(100vw - 2rem)); padding: 2.25rem 2.25rem 2rem; background: #fdfcf8; box-shadow: 0 1px 1px rgba(27,26,23,.06), 0 6px 18px -6px rgba(27,26,23,.18); }
+  h1 { margin: 0 0 .5rem; font: 700 1.6rem/1.25 Georgia, serif; letter-spacing: -.01em; }
+  p { margin: 0 0 1rem; color: #4f4b43; }
+  ul { list-style: none; margin: 0 0 1.25rem; padding: 0; border-top: 1px solid rgba(27,26,23,.13); }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid rgba(27,26,23,.13); }
+  li span { overflow-wrap: anywhere; }
+  button, a.go { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 .9rem; border: 1px solid #1b1a17; border-radius: 4px; background: transparent; color: #1b1a17; font: 600 .85rem/1 inherit; text-decoration: none; cursor: pointer; white-space: nowrap; }
+  a.go { background: #1b1a17; color: #fdfcf8; }
+  button:hover { background: rgba(27,26,23,.065); }
+  button.done { border-color: #2f5d46; color: #2f5d46; }
+  .hint { font-size: .85rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Contract Drafter has moved</h1>
+  <p>The new address is <strong>contractdrafter.pages.dev</strong>.</p>
+  <div id="saved" hidden>
+    <p>Work saved in this browser stays at the old address. Download it, then open each file on the new site with <strong>Matters → Open project file</strong>.</p>
+    <ul id="items"></ul>
+    <p class="hint" id="lab" hidden>Drafting Lab progress does not carry over. Use <em>Download exercise notes</em> in the Lab here first if you want a copy.</p>
+  </div>
+  <a class="go" id="go" href="https://contractdrafter.pages.dev/">Continue to the new site</a>
+</main>
+<script>
+  const target = 'https://contractdrafter.pages.dev' + location.pathname + location.search + location.hash
+  document.getElementById('go').href = target
+  const files = []
+  const safe = (name) => (name || 'matter').replace(/[^\w .-]+/g, '-').trim().slice(0, 80) || 'matter'
+  try {
+    const recovery = localStorage.getItem('will-maker:recovery:v1')
+    if (recovery) files.push({ label: 'Open workspace (autosaved)', name: 'open-workspace.will-maker.json', body: recovery })
+    const matters = JSON.parse(localStorage.getItem('will-maker:matters:v1') || 'null')
+    for (const m of (matters && Array.isArray(matters.matters) ? matters.matters : [])) {
+      files.push({ label: m.name, name: safe(m.name) + '.will-maker.json', body: JSON.stringify({ format: 'will-maker-project', version: 1, workspace: m.workspace }, null, 2) })
+    }
+    if (localStorage.getItem('will-maker:lab:v1') && location.pathname.startsWith('/app')) document.getElementById('lab').hidden = false
+  } catch (e) { /* storage unavailable: nothing to rescue */ }
+  if (!files.length) location.replace(target)
+  else {
+    document.getElementById('saved').hidden = false
+    const list = document.getElementById('items')
+    for (const f of files) {
+      const li = document.createElement('li')
+      const label = document.createElement('span'); label.textContent = f.label
+      const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Download'
+      btn.addEventListener('click', () => {
+        const url = URL.createObjectURL(new Blob([f.body], { type: 'application/json' }))
+        const a = document.createElement('a'); a.href = url; a.download = f.name; a.click()
+        setTimeout(() => URL.revokeObjectURL(url), 1000)
+        btn.textContent = 'Downloaded'; btn.classList.add('done')
+      })
+      li.append(label, btn); list.append(li)
+    }
+  }
+</script>
+</body>
+</html>
