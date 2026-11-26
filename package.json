@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:api": "npm run build:app && wrangler pages dev dist --port 8788",
+    "dev:api": "npm run build:app && wrangler pages dev dist --port 23193",
     "sync:instructions": "node scripts/sync-agent-instructions.mjs",
     "build:app": "npm run sync:instructions && tsc -b && vite build",
     "build:site": "npm run build:app && node scripts/assemble-site.mjs",

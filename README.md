@@ -16,7 +16,7 @@ Virginia is the pilot reference pack ([`docs/pilot/SUPPORTED-SCOPE-VA.md`](docs/
 
 ```bash
 npm install
-npm run dev          # app at http://127.0.0.1:5173/app/
+npm run dev          # app at http://127.0.0.1:23191/app/
 npm test             # audit, drafting, storage, review/import, export, lab, precedent and D.C. checks
 npm run lint
 npm run build:app
