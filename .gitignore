@@ -36,3 +36,11 @@ dist-ssr
 
 # Local agent workspace (not for public clones)
 /AGENTS.md
+
+# Personal agent files (never in the public repo)
+**/AGENTS.md
+CLAUDE.md
+**/CLAUDE.md
+CLAUDE.local.md
+.claude/
+.cursor/
