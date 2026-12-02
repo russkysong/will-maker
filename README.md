@@ -93,3 +93,7 @@ npm run deploy       # only when explicitly requested
 ## Source of statutory text
 
 Statutory text comes from pack data — never from free-form model output — and missing statutory text is left as a visible TODO rather than generated.
+
+## License
+
+[MIT](LICENSE). The bundled Libre Caslon Text and Public Sans fonts are under the SIL Open Font License ([`src/fonts/OFL.txt`](src/fonts/OFL.txt)).
