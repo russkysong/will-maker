@@ -44,3 +44,7 @@ CLAUDE.md
 CLAUDE.local.md
 .claude/
 .cursor/
+
+# Local agent and design-tool files (kept out of the public repo)
+.impeccable/
+/program.md
