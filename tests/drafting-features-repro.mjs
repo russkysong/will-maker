@@ -1,4 +1,4 @@
-/** Run: node docs/drafting-features-repro.mjs */
+/** Run: node tests/drafting-features-repro.mjs */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'

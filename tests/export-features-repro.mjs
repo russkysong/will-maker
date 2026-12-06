@@ -1,4 +1,4 @@
-// Run: node docs/export-features-repro.mjs
+// Run: node tests/export-features-repro.mjs
 import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'

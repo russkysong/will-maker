@@ -1,7 +1,7 @@
 /**
  * Regression checks converted from the October 2, 2026 audit reproductions.
  * Asserts safe behavior after drafting/detector fixes — not legal validity.
- * Run: npm test   (or: node docs/audit-repro.mjs)
+ * Run: npm test   (or: node tests/audit-repro.mjs)
  */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'

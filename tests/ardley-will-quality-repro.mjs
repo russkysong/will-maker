@@ -1,4 +1,4 @@
-// Run: node docs/ardley-will-quality-repro.mjs
+// Run: node tests/ardley-will-quality-repro.mjs
 import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'

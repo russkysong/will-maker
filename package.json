@@ -12,7 +12,7 @@
     "build": "npm run build:site",
     "deploy": "npm run build:site && wrangler pages deploy --project-name contractdrafter",
     "lint": "oxlint",
-    "test": "node docs/audit-repro.mjs && node docs/drafting-features-repro.mjs && node docs/storage-features-repro.mjs && node docs/review-features-repro.mjs && node docs/export-features-repro.mjs && node docs/lab-repro.mjs && node docs/precedents-repro.mjs && node docs/dc-jurisdiction-repro.mjs && node docs/contract-features-repro.mjs && node docs/common-paper-harness-repro.mjs && node docs/ardley-will-quality-repro.mjs",
+    "test": "node tests/audit-repro.mjs && node tests/drafting-features-repro.mjs && node tests/storage-features-repro.mjs && node tests/review-features-repro.mjs && node tests/export-features-repro.mjs && node tests/lab-repro.mjs && node tests/precedents-repro.mjs && node tests/dc-jurisdiction-repro.mjs && node tests/contract-features-repro.mjs && node tests/common-paper-harness-repro.mjs && node tests/ardley-will-quality-repro.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -5,7 +5,7 @@ Status: **addressed** in code (same day). Recognition and new jurisdictions rema
 ## Gaps → fixes
 
 1. **Readiness validation misses two unresolved choices.**  
-   **Done.** `propertyPath: 'none'` with minors → `property-path-none`. `children_equal` with no children and after-born off → `residue-children`. Regression cases in `docs/audit-repro.mjs`.
+   **Done.** `propertyPath: 'none'` with minors → `property-path-none`. `children_equal` with no children and after-born off → `residue-children`. Regression cases in `tests/audit-repro.mjs`.
 
 2. **BYO-AI instructions still contradict the corrections.**  
    **Done.** Contest/witness guidance in `shared/agent-instructions.txt` aligned (named nominal recipient; § 64.2-405 practice note; omission reasons ≠ deterrent gift). Synced via `npm run sync:instructions`.

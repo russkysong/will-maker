@@ -1,4 +1,4 @@
-/** Run: node docs/storage-features-repro.mjs */
+/** Run: node tests/storage-features-repro.mjs */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'

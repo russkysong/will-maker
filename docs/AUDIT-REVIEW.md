@@ -14,7 +14,7 @@ Read `docs/AUDIT-PACK.md`, README, the two referenced Cursor canvases, the appli
 
 - `npm run build`: passed, including TypeScript, Vite, and site assembly.
 - `npm run lint`: completed with one unused `readFileSync` import warning in `scripts/assemble-site.mjs`.
-- `node docs/audit-repro.mjs`: confirmed 17 snapshot observations, including two positive controls. These are reproductions of current behavior, **not 17 safety tests passed**.
+- `node tests/audit-repro.mjs`: confirmed 17 snapshot observations, including two positive controls. These are reproductions of current behavior, **not 17 safety tests passed**.
 - Browser: loaded the app and reproduced the detector’s zero-findings result on an incomplete synthetic paragraph. Screenshot below.
 - No existing automated test files were found before this audit. There is no `.git` repository in this checkout; changes currently lack local Git history.
 - Legal checks used current official Virginia statutes, a Virginia Supreme Court opinion, and Virginia State Bar rules. Market checks used vendors’ own documentation.

@@ -1,4 +1,4 @@
-// Run: node docs/common-paper-harness-repro.mjs
+// Run: node tests/common-paper-harness-repro.mjs
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'

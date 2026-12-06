@@ -34,7 +34,7 @@ Deterministic drafting from jurisdiction packs with statute citations, live prev
 - Never claim attorney certification or invent execution facts.
 
 ## Evidence on Hand
-Synthetic fixtures only (`fixtures/`), pilot protocol in `docs/pilot/`. No customers, testimonials or usage numbers exist; do not fabricate any.
+Synthetic fixtures only (`fixtures/`), pilot protocol in `pilot/`. No customers, testimonials or usage numbers exist; do not fabricate any.
 
 ## Product Principles
 1. The document is the work: what the lawyer sees is what prints.

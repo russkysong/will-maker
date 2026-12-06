@@ -27,4 +27,4 @@ The 24 in-app passages are separately authored teaching variants, explicitly lab
 
 Complete precedents support search and jurisdiction filtering. Clause comparisons group four variants per topic. Adaptation exercises can start from a chosen variant and retain independent notes; replacing a nonempty adaptation asks first. The existing Lab storage, corruption protection and competing-tab guard also cover these notes. Download exercise notes includes both the original five lessons and all six adaptation attempts.
 
-`docs/precedents-repro.mjs` covers content counts, reference integrity, metadata, original-text labels, saved-data compatibility, isolated recovery, invalid keys and export coverage. Existing Lab regressions still run. Full build/lint and browser checks are recorded in the implementation plan.
+`tests/precedents-repro.mjs` covers content counts, reference integrity, metadata, original-text labels, saved-data compatibility, isolated recovery, invalid keys and export coverage. Existing Lab regressions still run. Full build/lint and browser checks are recorded in the implementation plan.

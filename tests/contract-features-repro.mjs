@@ -1,4 +1,4 @@
-/** Run: node docs/contract-features-repro.mjs */
+/** Run: node tests/contract-features-repro.mjs */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'

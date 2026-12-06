@@ -31,4 +31,4 @@ Synthetic fact pattern for the Virginia usability pilot. Names are fictional. Ge
 
 ## Regression
 
-`npm test` includes the `va-simple-nuclear` fixture checks via `docs/audit-repro.mjs`.
+`npm test` includes the `va-simple-nuclear` fixture checks via `tests/audit-repro.mjs`.

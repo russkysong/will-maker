@@ -41,4 +41,4 @@ This is the statutory reference coverage for the app’s drafting and review wor
 
 ## Verification
 
-`node docs/dc-jurisdiction-repro.mjs` checks the synthetic `fixtures/dc-simple-family/matter.json` through drafting, signing guidance, print markup, validation, review, storage round trips, API parsing, pack selectors, and statute coverage. The export regression suite checks D.C. Word output against the rendered packet. `npm test`, `npm run build`, and `npm run lint` cover the integrated application.
+`node tests/dc-jurisdiction-repro.mjs` checks the synthetic `fixtures/dc-simple-family/matter.json` through drafting, signing guidance, print markup, validation, review, storage round trips, API parsing, pack selectors, and statute coverage. The export regression suite checks D.C. Word output against the rendered packet. `npm test`, `npm run build`, and `npm run lint` cover the integrated application.
