@@ -16,3 +16,7 @@ compatibility_date = "2026-05-01"
 
 [ai]
 binding = "AI"
+
+# Optional: bind a KV namespace as RATE_LIMIT before enabling hosted assist.
+# Counters are short-lived per-IP window counts only; brief text is not stored.
+# Until a namespace is bound, /api/assist uses the in-isolate memory limiter.

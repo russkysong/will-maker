@@ -1,6 +1,7 @@
 /**
  * POST /api/assist — optional Workers AI clause assist.
- * Disabled unless ASSIST_ENABLED is flipped and access controls exist.
+ * Disabled unless ASSIST_ENABLED is flipped.
+ * When enabled, POST is limited to 10 requests per IP per minute.
  */
 
 interface AiBinding {
@@ -13,8 +14,14 @@ interface AiBinding {
   }>
 }
 
+interface RateLimitKv {
+  get(key: string): Promise<string | null>
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>
+}
+
 interface Env {
   AI?: AiBinding
+  RATE_LIMIT?: RateLimitKv
 }
 
 /** Pilot default: refuse hosted inference (use BYO-AI instructions instead). */
@@ -22,6 +29,9 @@ export const ASSIST_ENABLED = false
 
 const MAX_BRIEF = 4000
 const MAX_BODY_BYTES = 12_000
+export const ASSIST_RATE_LIMIT = 10
+export const ASSIST_RATE_WINDOW_MS = 60_000
+const RATE_KEY_PREFIX = 'wm-assist:'
 
 const SYSTEM = `You are Will Maker's optional clause assistant (Cloudflare Workers AI).
 Draft professional American will language.
@@ -50,6 +60,68 @@ function json(data: unknown, status = 200): Response {
 
 export async function onRequestOptions(): Promise<Response> {
   return new Response(null, { status: 204, headers: corsHeaders() })
+}
+
+type RateBucket = { windowStart: number; count: number }
+const memoryRateBuckets = new Map<string, RateBucket>()
+
+export function resetAssistRateLimitForTests(): void {
+  memoryRateBuckets.clear()
+}
+
+function clientIp(request: Request): string {
+  return (
+    request.headers.get('CF-Connecting-IP') ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown'
+  )
+}
+
+function rateLimitError(retryAfter: number): Response {
+  return new Response(JSON.stringify({ error: 'Too many requests. Try again in a minute.' }), {
+    status: 429,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'Retry-After': String(retryAfter),
+      ...corsHeaders(),
+    },
+  })
+}
+
+function memoryRateLimitResponse(key: string, now: number): Response | null {
+  const current = memoryRateBuckets.get(key)
+  if (!current || now - current.windowStart >= ASSIST_RATE_WINDOW_MS) {
+    memoryRateBuckets.set(key, { windowStart: now, count: 1 })
+    return null
+  }
+  current.count += 1
+  if (current.count <= ASSIST_RATE_LIMIT) return null
+  for (const [bucketKey, bucket] of memoryRateBuckets) {
+    if (now - bucket.windowStart >= ASSIST_RATE_WINDOW_MS * 2) memoryRateBuckets.delete(bucketKey)
+  }
+  const retryAfter = Math.max(1, Math.ceil((ASSIST_RATE_WINDOW_MS - (now - current.windowStart)) / 1000))
+  return rateLimitError(retryAfter)
+}
+
+async function kvRateLimitResponse(kv: RateLimitKv, key: string, now: number): Promise<Response | null> {
+  const windowId = Math.floor(now / ASSIST_RATE_WINDOW_MS)
+  const kvKey = `${RATE_KEY_PREFIX}${key}:${windowId}`
+  const retryAfter = Math.max(1, Math.ceil(((windowId + 1) * ASSIST_RATE_WINDOW_MS - now) / 1000))
+  try {
+    const current = Number.parseInt((await kv.get(kvKey)) ?? '0', 10) || 0
+    if (current >= ASSIST_RATE_LIMIT) return rateLimitError(retryAfter)
+    await kv.put(kvKey, String(current + 1), { expirationTtl: 120 })
+  } catch {
+    return memoryRateLimitResponse(key, now)
+  }
+  return null
+}
+
+async function rateLimitResponse(request: Request, env: Env): Promise<Response | null> {
+  const now = Date.now()
+  const key = clientIp(request)
+  if (env.RATE_LIMIT) return kvRateLimitResponse(env.RATE_LIMIT, key, now)
+  return memoryRateLimitResponse(key, now)
 }
 
 /** Parse and validate assist JSON body. Exported so tests can cover the enabled path without flipping the pilot flag. */
@@ -110,6 +182,9 @@ export async function handleAssistPost(
       503,
     )
   }
+
+  const limited = await rateLimitResponse(request, env)
+  if (limited) return limited
 
   const raw = await request.text()
   const parsed = parseAssistBody(raw)

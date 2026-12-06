@@ -38,6 +38,9 @@ const {
   onRequestPost,
   handleAssistPost,
   parseAssistBody,
+  ASSIST_RATE_LIMIT,
+  ASSIST_RATE_WINDOW_MS,
+  resetAssistRateLimitForTests,
 } = mod
 
 const opts = (extra = {}) => ({ ...createDefaultOptions(), ...extra })
@@ -336,6 +339,117 @@ await check('Enabled-path handleAssistPost invokes AI when valid', async () => {
   )
   assert.equal(calls, 1)
   assert.equal(res.status, 200)
+})
+
+const requestWithIp = (body, ip, extraHeaders = {}) =>
+  new Request('https://audit.invalid/api/assist', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'CF-Connecting-IP': ip, ...extraHeaders },
+    body: typeof body === 'string' ? body : JSON.stringify(body),
+  })
+
+const mockAi = () => {
+  let calls = 0
+  return {
+    calls: () => calls,
+    env: {
+      AI: {
+        run: async () => {
+          calls++
+          return { response: 'Mock clause.' }
+        },
+      },
+    },
+  }
+}
+
+await check('parseAssistBody rejects a brief over 4000 characters', () => {
+  const parsed = parseAssistBody(JSON.stringify({ brief: 'x'.repeat(4001) }))
+  assert.equal(parsed.ok, false)
+  if (!parsed.ok) {
+    assert.equal(parsed.status, 400)
+    assert.equal(parsed.error, 'brief max 4000 characters')
+  }
+})
+
+await check('parseAssistBody accepts a 4000-character brief', () => {
+  const parsed = parseAssistBody(JSON.stringify({ brief: 'x'.repeat(4000) }))
+  assert.equal(parsed.ok, true)
+})
+
+await check('parseAssistBody rejects a body over 12000 bytes before JSON parse', () => {
+  const parsed = parseAssistBody('y'.repeat(12_001))
+  assert.equal(parsed.ok, false)
+  if (!parsed.ok) {
+    assert.equal(parsed.status, 413)
+    assert.equal(parsed.error, 'Request body max 12000 bytes')
+  }
+})
+
+await check('Enabled-path per-IP limiter returns 429 with Retry-After after 10 requests', async () => {
+  resetAssistRateLimitForTests()
+  const ai = mockAi()
+  const ip = '203.0.113.10'
+  const brief = { brief: 'Draft a residue article', packId: 'us-va' }
+  for (let i = 0; i < ASSIST_RATE_LIMIT; i++) {
+    const res = await handleAssistPost({ request: requestWithIp(brief, ip), env: ai.env }, { enabled: true })
+    assert.equal(res.status, 200, `request ${i + 1} should be allowed`)
+  }
+  assert.equal(ai.calls(), ASSIST_RATE_LIMIT)
+  const limited = await handleAssistPost({ request: requestWithIp(brief, ip), env: ai.env }, { enabled: true })
+  assert.equal(limited.status, 429)
+  assert.equal(ai.calls(), ASSIST_RATE_LIMIT)
+  const retryAfter = Number(limited.headers.get('retry-after'))
+  assert.ok(Number.isInteger(retryAfter) && retryAfter >= 1 && retryAfter <= ASSIST_RATE_WINDOW_MS / 1000)
+  const body = await limited.json()
+  assert.equal(body.error, 'Too many requests. Try again in a minute.')
+})
+
+await check('Enabled-path per-IP limiter keeps a second IP under the cap', async () => {
+  resetAssistRateLimitForTests()
+  const ai = mockAi()
+  const brief = { brief: 'Draft a residue article', packId: 'us-va' }
+  for (let i = 0; i < ASSIST_RATE_LIMIT; i++) {
+    const res = await handleAssistPost({ request: requestWithIp(brief, '203.0.113.11'), env: ai.env }, { enabled: true })
+    assert.equal(res.status, 200)
+  }
+  const other = await handleAssistPost({ request: requestWithIp(brief, '203.0.113.12'), env: ai.env }, { enabled: true })
+  assert.equal(other.status, 200)
+  assert.equal(ai.calls(), ASSIST_RATE_LIMIT + 1)
+})
+
+await check('Enabled-path KV limiter returns 429 after 10 requests from one IP', async () => {
+  resetAssistRateLimitForTests()
+  const store = new Map()
+  const kv = {
+    async get(key) {
+      return store.has(key) ? store.get(key) : null
+    },
+    async put(key, value) {
+      store.set(key, value)
+    },
+  }
+  const ai = mockAi()
+  const env = { ...ai.env, RATE_LIMIT: kv }
+  const brief = { brief: 'Draft a residue article', packId: 'us-va' }
+  const ip = '198.51.100.20'
+  for (let i = 0; i < ASSIST_RATE_LIMIT; i++) {
+    const res = await handleAssistPost({ request: requestWithIp(brief, ip), env }, { enabled: true })
+    assert.equal(res.status, 200, `KV request ${i + 1} should be allowed`)
+  }
+  const limited = await handleAssistPost({ request: requestWithIp(brief, ip), env }, { enabled: true })
+  assert.equal(limited.status, 429)
+  assert.equal(limited.headers.get('retry-after') !== null, true)
+  assert.equal(ai.calls(), ASSIST_RATE_LIMIT)
+})
+
+await check('Disabled assist still returns 503 and does not count against the limiter', async () => {
+  resetAssistRateLimitForTests()
+  const ip = '203.0.113.10'
+  for (let i = 0; i < ASSIST_RATE_LIMIT + 2; i++) {
+    const res = await onRequestPost({ request: requestWithIp({ brief: 'Synthetic audit' }, ip), env: {} })
+    assert.equal(res.status, 503)
+  }
 })
 
 await check('VA simple-nuclear fixture exposes unresolved contingencies and matches markers', () => {
